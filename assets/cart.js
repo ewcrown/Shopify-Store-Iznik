@@ -5,8 +5,17 @@ class CartRemoveButton extends HTMLElement {
     this.addEventListener('click', (event) => {
       event.preventDefault();
       const cartItems = this.closest('cart-items') || this.closest('cart-drawer-items');
-      cartItems.updateQuantity(this.dataset.index, 0, event);
-    });
+      const lineIndex = parseInt(this.dataset.index);
+      const groupId = this.dataset.groupId;
+      const isAddon = this.dataset.isAddon === 'true';
+
+        if (groupId && !isAddon) {
+          // Remove all items with the same group ID (main + add-ons)
+          cartItems.removeGroupedItems(groupId, lineIndex, event);
+        } else {
+          cartItems.updateQuantity(lineIndex, 0, event);
+        }
+      });
   }
 }
 
@@ -34,6 +43,8 @@ class CartItems extends HTMLElement {
       }
       return this.onCartUpdate();
     });
+    // Defer orphan cleanup to avoid blocking initialization
+    setTimeout(() => this.cleanOrphanAddons(), 500);
   }
 
   disconnectedCallback() {
@@ -123,7 +134,7 @@ class CartItems extends HTMLElement {
     return [
       {
         id: 'main-cart-items',
-        section: document.getElementById('main-cart-items').dataset.id,
+        section: document.getElementById('main-cart-items')?.dataset?.id || 'main-cart-items',
         selector: '.js-contents',
       },
       {
@@ -138,10 +149,205 @@ class CartItems extends HTMLElement {
       },
       {
         id: 'main-cart-footer',
-        section: document.getElementById('main-cart-footer').dataset.id,
+        section: document.getElementById('main-cart-footer')?.dataset?.id || 'main-cart-footer',
         selector: '.js-contents',
       },
     ];
+  }
+
+  isAddonItem(item) {
+    if (!item) return false;
+    if (item.properties) {
+      if (item.properties._is_addon === 'true' || item.properties._is_addon === true || item.properties._is_addon === '1') {
+        return true;
+      }
+    }
+    const handle = item.handle || '';
+    const ADDON_HANDLES = [
+      'full-sleeves-lining-1200',
+      'lining-5-yard-4000-copy',
+      'lining-5-yard',
+      'lining-7-yard',
+      'lining-6-yard',
+      'lining-2-5-yard'
+    ];
+    if (ADDON_HANDLES.includes(handle) || handle.includes('lining-') || handle.includes('sleeves-lining')) {
+      return true;
+    }
+    return false;
+  }
+
+  getOrphanAddonUpdates(cartData) {
+    const items = cartData?.items || [];
+    if (!items.length) return null;
+
+    const parentItems = items.filter((item) => !this.isAddonItem(item) && item.quantity > 0);
+    const addonItems = items.filter((item) => this.isAddonItem(item) && item.quantity > 0);
+
+    if (!addonItems.length) return null;
+
+    const updates = {};
+    let needsUpdate = false;
+
+    // Case 1: If there are NO parent products in the cart, remove all add-on products
+    if (parentItems.length === 0) {
+      addonItems.forEach((item) => {
+        updates[item.key] = 0;
+        needsUpdate = true;
+      });
+      return needsUpdate ? updates : null;
+    }
+
+    // Case 2: Parent products exist. Check if each add-on's relative parent exists.
+    const parentGroupIds = new Set(
+      parentItems
+        .filter((item) => item.properties && item.properties._group_id)
+        .map((item) => String(item.properties._group_id))
+    );
+
+    addonItems.forEach((addon) => {
+      const groupId = addon.properties && addon.properties._group_id ? String(addon.properties._group_id) : null;
+      if (groupId) {
+        // Has a group ID, but the relative parent is no longer in the cart
+        if (!parentGroupIds.has(groupId)) {
+          updates[addon.key] = 0;
+          needsUpdate = true;
+        }
+      } else {
+        // Add-on has no group ID, and no unassigned parent exists
+        const hasUnassignedParent = parentItems.some((item) => !item.properties || !item.properties._group_id);
+        if (!hasUnassignedParent) {
+          updates[addon.key] = 0;
+          needsUpdate = true;
+        }
+      }
+    });
+
+    return needsUpdate ? updates : null;
+  }
+
+  async cleanOrphanAddons() {
+    if (this._cleaningOrphans) return;
+    try {
+      const cartData = await (await fetch(`${routes.cart_url}.js`)).json();
+      const updates = this.getOrphanAddonUpdates(cartData);
+
+      if (!updates || Object.keys(updates).length === 0) return;
+
+      this._cleaningOrphans = true;
+
+      // Use cart-drawer sections if we're in the drawer, otherwise use page sections
+      let sections;
+      try {
+        sections = this.getSectionsToRender().map((section) => section.section);
+      } catch (e) {
+        sections = ['cart-drawer', 'cart-icon-bubble'];
+      }
+
+      const body = JSON.stringify({
+        updates,
+        sections,
+        sections_url: window.location.pathname,
+      });
+
+      const response = await fetch(`${routes.cart_update_url}`, { ...fetchConfig(), body });
+      const newState = await response.json();
+
+      this.classList.toggle('is-empty', newState.item_count === 0);
+      const cartDrawerWrapper = document.querySelector('cart-drawer');
+      const cartFooter = document.getElementById('main-cart-footer');
+
+      if (cartFooter) cartFooter.classList.toggle('is-empty', newState.item_count === 0);
+      if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', newState.item_count === 0);
+
+      try {
+        this.getSectionsToRender().forEach((section) => {
+          const elementToReplace =
+            document.getElementById(section.id)?.querySelector(section.selector) ||
+            document.getElementById(section.id);
+          if (elementToReplace && newState.sections && newState.sections[section.section]) {
+            elementToReplace.innerHTML = this.getSectionInnerHTML(
+              newState.sections[section.section],
+              section.selector
+            );
+          }
+        });
+      } catch (e) {
+        // If section rendering fails, trigger a full cart update instead
+        console.warn('Orphan cleanup: section re-render failed, triggering full update');
+      }
+
+      publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: newState });
+    } catch (e) {
+      console.error('Error cleaning orphan add-ons:', e);
+    } finally {
+      this._cleaningOrphans = false;
+    }
+  }
+
+  async removeGroupedItems(groupId, triggerLine, event) {
+    this.enableLoading(triggerLine);
+
+    try {
+      // Fetch the current cart to find all items with the matching group ID
+      const cartResponse = await fetch(`${routes.cart_url}.js`);
+      const cartData = await cartResponse.json();
+
+      // Build updates: set quantity to 0 for all items with matching _group_id
+      const updates = {};
+      cartData.items.forEach((item) => {
+        if (item.properties && item.properties._group_id === groupId) {
+          updates[item.key] = 0;
+        }
+      });
+
+      // Also clean up any other add-ons that would become orphaned
+      const simulatedItems = cartData.items.map((item) => {
+        if (updates[item.key] === 0) return { ...item, quantity: 0 };
+        return item;
+      });
+      const additionalUpdates = this.getOrphanAddonUpdates({ items: simulatedItems });
+      if (additionalUpdates) {
+        Object.assign(updates, additionalUpdates);
+      }
+
+      // Send a single update request to remove all grouped items
+      const body = JSON.stringify({
+        updates,
+        sections: this.getSectionsToRender().map((section) => section.section),
+        sections_url: window.location.pathname,
+      });
+
+      const response = await fetch(`${routes.cart_update_url}`, { ...fetchConfig(), body });
+      const parsedState = await response.json();
+
+      this.classList.toggle('is-empty', parsedState.item_count === 0);
+      const cartDrawerWrapper = document.querySelector('cart-drawer');
+      const cartFooter = document.getElementById('main-cart-footer');
+
+      if (cartFooter) cartFooter.classList.toggle('is-empty', parsedState.item_count === 0);
+      if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', parsedState.item_count === 0);
+
+      this.getSectionsToRender().forEach((section) => {
+        const elementToReplace =
+          document.getElementById(section.id)?.querySelector(section.selector) ||
+          document.getElementById(section.id);
+        if (elementToReplace && parsedState.sections && parsedState.sections[section.section]) {
+          elementToReplace.innerHTML = this.getSectionInnerHTML(
+            parsedState.sections[section.section],
+            section.selector
+          );
+        }
+      });
+
+      publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState });
+    } catch (e) {
+      console.error(e);
+      const errors = document.getElementById('cart-errors') || document.getElementById('CartDrawer-CartErrors');
+      if (errors) errors.textContent = window.cartStrings.error;
+    } finally {
+      this.disableLoading(triggerLine);
+    }
   }
 
   updateQuantity(line, quantity, event, name, variantId) {
@@ -183,13 +389,13 @@ class CartItems extends HTMLElement {
           if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', parsedState.item_count === 0);
 
           this.getSectionsToRender().forEach((section) => {
-            const elementToReplace =
-              document.getElementById(section.id).querySelector(section.selector) ||
-              document.getElementById(section.id);
-            elementToReplace.innerHTML = this.getSectionInnerHTML(
-              parsedState.sections[section.section],
-              section.selector
-            );
+            const el = document.getElementById(section.id);
+            if (!el) return;
+            const elementToReplace = (section.selector ? el.querySelector(section.selector) : null) || el;
+            const sectionHtml = parsedState.sections?.[section.section];
+            if (elementToReplace && sectionHtml) {
+              elementToReplace.innerHTML = this.getSectionInnerHTML(sectionHtml, section.selector);
+            }
           });
           const updatedValue = parsedState.items[line - 1] ? parsedState.items[line - 1].quantity : undefined;
           let message = '';
@@ -216,6 +422,8 @@ class CartItems extends HTMLElement {
         });
 
         publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
+        // Defer orphan cleanup so it fetches fresh cart data
+        setTimeout(() => this.cleanOrphanAddons(), 300);
       })
       .catch(() => {
         this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));

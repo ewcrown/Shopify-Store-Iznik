@@ -36,9 +36,9 @@
 
     <div class="cart__warnings">
       <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
-      <a href="{{ routes.all_products_collection_url }}" class="button">
-        {{ 'general.continue_shopping' | t }}
-      </a>
+              <a href="/collections/unstitched" class="button">
+  {{ 'general.continue_shopping' | t }}
+</a>
 
       {%- if shop.customer_accounts_enabled and customer == null -%}
         <h2 class="cart__login-title">{{ 'sections.cart.login.title' | t }}</h2>
@@ -78,7 +78,35 @@
               </thead>
 
               <tbody>
+                {%- assign addon_handles = 'full-sleeves-lining-1200,lining-5-yard-4000-copy,lining-5-yard,lining-7-yard,lining-6-yard,lining-2-5-yard' | split: ',' -%}
+
                 {%- for item in cart.items -%}
+                  {%- liquid
+                    assign is_addon_item = false
+
+                    if item.product.tags contains 'exclude-recommendations'
+                      assign is_addon_item = true
+                    endif
+
+                    if addon_handles contains item.product.handle
+                      assign is_addon_item = true
+                    endif
+
+                    if item.product.title contains 'Additional Trouser'
+                      assign is_addon_item = true
+                    endif
+
+                    for prop in item.properties
+                      if prop.first == '_is_addon' and prop.last == 'true'
+                        assign is_addon_item = true
+                      endif
+                    endfor
+                  -%}
+
+                  {%- if is_addon_item -%}
+                    {%- continue -%}
+                  {%- endif -%}
+
                   <tr
                     class="cart-item {% if item.parent_relationship.parent != null %}cart-item__nested-line{% endif %}"
                     id="CartItem-{{ item.index | plus: 1 }}"
@@ -291,9 +319,20 @@
                               </button>
                             </quantity-input>
                           </div>
+                          {%- assign item_group_id = '' -%}
+                          {%- assign item_is_addon = false -%}
+                          {%- for property in item.properties -%}
+                            {%- if property.first == '_group_id' -%}
+                              {%- assign item_group_id = property.last -%}
+                            {%- elsif property.first == '_is_addon' -%}
+                              {%- assign item_is_addon = true -%}
+                            {%- endif -%}
+                          {%- endfor -%}
                           <cart-remove-button
                             id="Remove-{{ item.index | plus: 1 }}"
                             data-index="{{ item.index | plus: 1 }}"
+                            {% if item_group_id != blank %}data-group-id="{{ item_group_id }}"{% endif %}
+                            {% if item_is_addon %}data-is-addon="true"{% endif %}
                             {% assign can_remove = item.instructions.can_remove | default: true %}
                             {% if can_remove == false %}
                               class="hidden"

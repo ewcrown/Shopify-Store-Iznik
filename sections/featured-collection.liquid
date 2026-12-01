@@ -45,6 +45,38 @@
       }
     }
   {% endunless %}
+
+  #collection-{{ section.id }} .collection__title {
+    align-items: center;
+    display: flex;
+    gap: 2rem;
+    justify-content: space-between;
+  }
+
+  #collection-{{ section.id }} .collection__title-main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  #collection-{{ section.id }} .collection__description-view-all {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding-bottom: 0.5rem;
+    white-space: nowrap;
+  }
+
+  @media screen and (max-width: 749px) {
+    #collection-{{ section.id }} .collection__title {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    #collection-{{ section.id }} .collection__description-view-all {
+      margin-left: 0;
+    }
+  }
+
 {%- endstyle -%}
 
 {%- liquid
@@ -82,21 +114,35 @@
     data-id="{{ section.id }}"
   >
     <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}{% if show_desktop_slider %} collection__title--desktop-slider{% endif %}">
-      {%- if section.settings.title != blank -%}
-        <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-          {{ section.settings.title }}
-        </h2>
-      {%- endif -%}
-      {%- if section.settings.description != blank
-        or section.settings.show_description
-        and section.settings.collection.description != empty
-      -%}
-        <div class="collection__description {{ section.settings.description_style }} rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-          {%- if section.settings.show_description -%}
-            {{ section.settings.collection.description }}
-          {%- else -%}
-            {{ section.settings.description -}}
-          {%- endif %}
+      <div class="collection__title-main">
+        {%- if section.settings.title != blank -%}
+          <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+            {{ section.settings.title }}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank
+          or section.settings.show_description
+          and section.settings.collection.description != empty
+        -%}
+          <div class="collection__description {{ section.settings.description_style }} rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+            {%- if section.settings.show_description -%}
+              {{ section.settings.collection.description }}
+            {%- else -%}
+              {{ section.settings.description -}}
+            {%- endif %}
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.show_description_view_all and more_in_collection -%}
+        <div class="collection__description-view-all{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <a
+            href="{{ section.settings.description_view_all_link | default: section.settings.collection.url }}"
+            class="link underlined-link"
+            aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: section.settings.collection.title | escape }}"
+          >
+            {{ 'sections.featured_collection.view_all' | t }}
+          </a>
         </div>
       {%- endif -%}
     </div>
@@ -217,6 +263,7 @@
         </a>
       </div>
     {%- endif -%}
+
     {% if section.settings.image_shape == 'arch' %}
       {{ 'mask-arch.svg' | inline_asset_content }}
     {%- endif -%}
@@ -296,6 +343,23 @@
       "default": false   
     },
     {
+      "type": "header",
+      "content": "View all button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description_view_all",
+      "default": true,
+      "label": "Show View all button",
+      "info": "Display the button when the collection contains more products than shown."
+    },
+    {
+      "type": "url",
+      "id": "description_view_all_link",
+      "label": "View all link",
+      "info": "Leave blank to use the selected collection link."
+    },
+    {
       "type": "select",
       "id": "description_style",
       "label": "t:sections.featured-collection.settings.description_style.label",
@@ -366,7 +430,7 @@
         }
       ],
       "default": "solid"
-    }, 
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",

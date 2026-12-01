@@ -188,6 +188,7 @@
       {%- for block in section.blocks -%}
         {%- assign card_product = block.settings.product -%}
         {%- assign custom_image = block.settings.custom_image -%}
+        {%- assign custom_video = block.settings.video -%}
         {%- assign item_id = block.id -%}
 
         {%- if card_product != blank -%}
@@ -201,23 +202,27 @@
                   {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg style-edit__primary-image' }}
                 {%- endif -%}
 
-                {%- assign video_media = card_product.media | where: 'media_type', 'video' | first -%}
-                {%- if video_media == nil -%}
-                  {%- assign video_media = card_product.media | where: 'media_type', 'external_video' | first -%}
-                {%- endif -%}
-
-                {%- if video_media -%}
-                  {%- if video_media.media_type == 'video' -%}
-                    {{ video_media | video_tag: image_size: '1000x', autoplay: false, loop: true, controls: false, muted: true, playsinline: true, class: 'style-edit__hover-video' }}
-                  {%- elsif video_media.media_type == 'external_video' -%}
-                    {%- if video_media.host == 'youtube' -%}
-                      {{ video_media | external_video_url: autoplay: false, loop: true, playlist: video_media.external_id, muted: true, controls: false | external_video_tag: class: 'style-edit__hover-video js-youtube' }}
-                    {%- else -%}
-                      {{ video_media | external_video_url: autoplay: false, loop: true, muted: true, controls: false | external_video_tag: class: 'style-edit__hover-video js-vimeo' }}
-                    {%- endif -%}
+                {%- if custom_video != blank -%}
+                  {{ custom_video | video_tag: image_size: '1000x', autoplay: false, loop: true, controls: false, muted: true, playsinline: true, class: 'style-edit__hover-video' }}
+                {%- else -%}
+                  {%- assign video_media = card_product.media | where: 'media_type', 'video' | first -%}
+                  {%- if video_media == nil -%}
+                    {%- assign video_media = card_product.media | where: 'media_type', 'external_video' | first -%}
                   {%- endif -%}
-                {%- elsif card_product.media[1] != nil -%}
-                  {{ card_product.media[1] | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'style-edit__hover-image' }}
+
+                  {%- if video_media -%}
+                    {%- if video_media.media_type == 'video' -%}
+                      {{ video_media | video_tag: image_size: '1000x', autoplay: false, loop: true, controls: false, muted: true, playsinline: true, class: 'style-edit__hover-video' }}
+                    {%- elsif video_media.media_type == 'external_video' -%}
+                      {%- if video_media.host == 'youtube' -%}
+                        {{ video_media | external_video_url: autoplay: false, loop: true, playlist: video_media.external_id, muted: true, controls: false | external_video_tag: class: 'style-edit__hover-video js-youtube' }}
+                      {%- else -%}
+                        {{ video_media | external_video_url: autoplay: false, loop: true, muted: true, controls: false | external_video_tag: class: 'style-edit__hover-video js-vimeo' }}
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- elsif card_product.media[1] != nil -%}
+                    {{ card_product.media[1] | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'style-edit__hover-image' }}
+                  {%- endif -%}
                 {%- endif -%}
               </a>
 
@@ -467,6 +472,12 @@
           "type": "image_picker",
           "id": "custom_image",
           "label": "Custom Image (optional override)"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Custom Hover Video (optional)",
+          "info": "Overrides the product video for this block. If blank, the product video is used."
         }
       ]
     },

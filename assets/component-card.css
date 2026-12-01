@@ -15,7 +15,9 @@
   flex-direction: column;
   height: 100%;
 }
-
+.collection__view-all {
+  text-transform: capitalize;
+}
 .card.card--horizontal {
   --text-alignment: left;
   --image-padding: 0rem;
@@ -104,6 +106,15 @@
   width: 100%;
 }
 
+.card-image-slider__image-link {
+  display: block;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
 .card__media {
   margin: var(--image-padding);
   width: calc(100% - 2 * var(--image-padding));
@@ -119,7 +130,13 @@
 
 .card--media .card__inner .card__content {
   position: relative;
+  z-index: 2;
+  pointer-events: none;
   padding: calc(var(--image-padding) + 1rem);
+}
+
+.card--media .card__inner .card__content .card__badge {
+  pointer-events: auto;
 }
 
 .card__content {
@@ -343,7 +360,7 @@ font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', serif;
 .card-image-slider__controls {
   cursor: pointer;
   inset: 0;
-  pointer-events: auto;
+  pointer-events: none;
   position: absolute;
   touch-action: pan-y;
   user-select: none;

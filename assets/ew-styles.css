@@ -1,0 +1,161 @@
+.ew-cart-clear {
+    width: 100%;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.predictive-search__item-heading.h5 {
+    font-size: 15px;
+}
+
+.template-collection:not(.template-studio-studio) .image-with-text-section {
+    display: none !important
+}
+
+.sleeve-style-picker__radio {
+    width: 1.1rem !important;
+    height: 1.1rem !important;
+    flex: 0 0 1.1rem !important
+}
+
+.ew-drawer-logo {
+    padding-left: 15px;
+}
+
+.article-card__excerpt {
+    margin-left: 0;
+}
+
+.iz-contact-left,
+.iz-contact-right {
+    flex-basis: 40%;
+}
+
+.menu-drawer-mb {
+    display: none;
+}
+
+.menu-drawer-dextop {
+    display: block;
+}
+
+@media(max-width:800px) {
+    .card__badge .badge--sale {
+        font-size: 12px;
+        font-weight: 500;
+        margin-top: 8px;
+    }
+
+    cart-remove-button .button {
+        margin: 0 0 0 10px;
+    }
+
+    .collection-hero__title {
+        font-size: 20px;
+    }
+
+    .badge {
+        font-size: .8rem;
+        padding: 2px 4px;
+        position: relative;
+        top: -12px;
+        left: -4px;
+        letter-spacing: 0;
+    }
+
+    .card--media .card__inner .card__content {
+        padding: 0px 5px 5px 4px;
+    }
+
+    .banner__buttons .button:hover {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .announcement-bar__message {
+        font-size: 10px;
+        padding: 10px 0;
+    }
+
+    .iz-contact-left,
+    .iz-contact-right {
+        flex-basis: 100%;
+    }
+
+    main-page-title {
+        font-size: 32px;
+    }
+
+    .card__heading {
+        font-size: 12px !important;
+    }
+
+    .price {
+        font-size: 13px !important;
+    }
+
+    .menu-drawer-dextop {
+        display: none !important;
+    }
+
+    .menu-drawer-mb {
+        display: block !important;
+        margin-left: 20px;
+    }
+
+}
+
+.iz-contact-wrap {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.header {
+    align-items: end;
+}
+
+.announcement-bar__message svg {
+    display: none !important;
+}
+
+.article-card__excerpt {
+    margin: 10px auto 10px auto !important;
+}
+
+.totals__total-value {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+}
+
+h1.title.title--primary {
+    text-transform: capitalize;
+}
+
+.header__icons {
+    padding: 0 !important;
+}
+
+.price__container {
+    width: 100%;
+}
+
+.price .price-item {
+    margin: 0 !important;
+}
+
+h2.totals__total {
+    text-transform: capitalize;
+}
+
+button#checkout {
+    text-transform: capitalize;
+}
+
+.drawer-localization {
+    display: none !important;
+}

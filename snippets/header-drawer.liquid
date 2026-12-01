@@ -297,7 +297,7 @@
 {% endcomment %}
 
 <header-drawer data-breakpoint="{% if section.settings.menu_type_desktop == 'drawer' %}desktop{% else %}tablet{% endif %}">
-  <details id="Details-menu-drawer-container" class="menu-drawer-container">
+  <details id="Details-menu-drawer-container" class="menu-drawer-container menu-drawer-dextop">
     <summary
       class="header__icon header__icon--menu header__icon--summary link focus-inset"
       aria-label="{{ 'sections.header.menu' | t }}"
@@ -311,7 +311,8 @@
       {%- comment -%} ADDED: LUXURY TOP BAR (STAYS AT TOP) {%- endcomment -%}
       <div class="drawer-header-luxury">
         <div class="drawer-header__left">
-          <div class="drawer-localization">
+          {% render 'drawer-logo' %}
+          {% comment %} <div class="drawer-localization">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="24" height="18">
               <path fill="#01411C" d="M160 0h480v480H160z"/>
               <path fill="#fff" d="M0 0h160v480H0z"/>
@@ -320,22 +321,57 @@
               <path fill="#fff" d="M470 150l18 55h58l-47 34 18 55-47-34-47 34 18-55-47-34h58z"/>
             </svg>
             <span class="drawer-currency-text">PKR</span>
-          </div>
+          </div> {% endcomment %}
         </div>
         <div class="drawer-header__right">
           {% comment %} {% render 'header-search', input_id: 'Search-In-Modal-Drawer' %} {% endcomment %}
-          <button
+          {% comment %} <button
             type="button"
             class="drawer-icon-btn-search"
             onclick="this.closest('header-drawer').querySelector('summary').click(); setTimeout(() => { document.querySelector('.header__icons .header__search summary').click(); }, 100);"
           >
            <svg fill="none" class="icon icon-search" viewBox="0 0 18 19"><path fill="currentColor" fill-rule="evenodd" d="M11.03 11.68A5.784 5.784 0 1 1 2.85 3.5a5.784 5.784 0 0 1 8.18 8.18m.26 1.12a6.78 6.78 0 1 1 .72-.7l5.4 5.4a.5.5 0 1 1-.71.7z" clip-rule="evenodd"></path></svg>
           </button>
-          <a href="{{ routes.cart_url }}" class="drawer-icon-btn drawer-icon-btn-cart" aria-label="Cart">
-            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 40 40" fill="none" class="icon icon-cart-empty" style="color:#000000;">
-              <path fill="currentColor" fill-rule="evenodd" d="M15.75 11.8h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33L28.4 11.8zm0 1h-2.22l-.71 10.67a4 4 0 0 0 3.99 4.27h7.38a4 4 0 0 0 4-4.27l-.72-10.67h-2.22v.63a4.75 4.75 0 1 1-9.5 0zm8.5 0h-7.5v.63a3.75 3.75 0 1 0 7.5 0z"/>
-            </svg>
-          </a>
+                {%- if shop.customer_accounts_enabled -%}
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="header__icon header__icon--account link focus-inset"
+          rel="nofollow"
+        >
+          {%- if section.settings.enable_customer_avatar -%}
+            <account-icon>
+              {%- if customer and customer.has_avatar? -%}
+                {{ customer | avatar }}
+              {%- else -%}
+                <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+              {%- endif -%}
+            </account-icon>
+          {%- else -%}
+            <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+          {%- endif -%}
+          <span class="visually-hidden">
+            {%- liquid
+              if customer
+                echo 'customer.account_fallback' | t
+              else
+                echo 'customer.log_in' | t
+              endif
+            -%}
+          </span>
+        </a>
+      {%- endif -%}
+      <style>
+        .drawer-header__right .header__icon--account .icon-account g[clip-rule] {
+    fill: #000;
+}
+      </style> {% endcomment %}
+          {% comment %} <a href="{{ routes.cart_url }}" class="drawer-icon-btn drawer-icon-btn-cart" aria-label="Cart">
+            {% if cart == empty %}
+              <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+            {% else %}
+              <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+            {% endif %}
+          </a> {% endcomment %}
           <button
             type="button"
             class="drawer-icon-btn-close"
@@ -505,8 +541,8 @@
   display: block;
 }
 .drawer-header__right .drawer-icon-btn-cart svg {
-  width: 42px !important;
-  height: 42px !important;
+  width: 37px !important;
+  height: 34px !important;
   flex: none;
   display: block;
 }

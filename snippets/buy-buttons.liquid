@@ -99,7 +99,14 @@
             hidden
           {% endunless %}
         >
-          <p class="iznik-stitched-size-options__label">Size</p>
+          {%- if product.tags contains 'studio' -%}
+            <div class="studio-size-header">
+              <span class="studio-size-header__label">SELECT SIZE</span>
+              {% render 'size-chart-popup', is_studio: true %}
+            </div>
+          {%- else -%}
+            <p class="iznik-stitched-size-options__label">Size</p>
+          {%- endif -%}
           <ul class="iznik-stitched-size-options__list">
             {%- assign stitched_sizes = 'XS,S,M,L,XL' | split: ',' -%}
             {%- for size in stitched_sizes -%}
@@ -122,7 +129,6 @@
             {%- endfor -%}
           </ul>
         </div>
-        {% render 'size-chart-popup' %}
         {%- render 'variant-add-on-products',
           product: product,
           product_form_id: product_form_id,
@@ -139,6 +145,15 @@
               assign quantity_rule_soldout = true
             endif
           -%}
+          {% if product.tags contains 'model-5-5' or product.tags contains 'model-5-4' %}
+            <div class="ew-product-model-size">
+              {% if product.tags contains 'model-5-5' %}
+                Model is 5’5” and wearing Size XS-S
+              {% elsif product.tags contains 'model-5-4' %}
+                Model is 5’4” and wearing Size XS-S
+              {% endif %}
+            </div>
+          {% endif %}
           <button
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
@@ -159,15 +174,34 @@
               {%- elsif product.selected_or_first_available_variant.available == false or quantity_rule_soldout -%}
                 {{ 'products.product.sold_out' | t }}
               {%- else -%}
-                {{ 'products.product.add_to_cart' | t }}
+                {%- if product.tags contains 'studio' -%}
+                  ADD TO BAG
+                {%- else -%}
+                  {{ 'products.product.add_to_cart' | t }}
+                {%- endif -%}
               {%- endif -%}
             </span>
             {%- render 'loading-spinner' -%}
           </button>
-          {%- if show_dynamic_checkout -%}
-            {{ form | payment_button }}
+          {% if product.available %}
+            {%- if show_dynamic_checkout -%}
+              {{ form | payment_button }}
+            {%- endif -%}
           {%- endif -%}
         </div>
+
+        {%- if product.tags contains 'studio' -%}
+
+          <div class="studio-shipping-note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+            <span>Complimentary shipping on this piece.</span>
+          </div>
+        {%- endif -%}
 
         <script>
           (function() {
@@ -182,6 +216,14 @@
               var addOns = form.querySelector('variant-add-on-products');
               if (price && addOns && price.nextElementSibling !== addOns) {
                 price.after(addOns);
+              }
+            }
+
+            function placeQuantitySelector() {
+              var quantitySelector = productRoot.querySelector('#Quantity-Form-{{ section_id }}') || productRoot.querySelector('.product-form__quantity');
+              var formButtons = form.querySelector('.product-form__buttons');
+              if (quantitySelector && formButtons && formButtons.previousElementSibling !== quantitySelector) {
+                formButtons.before(quantitySelector);
               }
             }
 
@@ -230,18 +272,19 @@
 
             function updateLiningState(value) {
               if (!form.isConnected) return;
-                  placeLiningAddOns();
+              placeLiningAddOns();
+              placeQuantitySelector();
 
               var selectedValue = value || getSelectedStitchingValue();
               if (!selectedValue) return;
 
               var stitched = isStitchedValue(selectedValue);
               var sizeOptions = form.querySelector('[data-stitched-size-options]');
-              var quantitySelector = productRoot.querySelector('#Quantity-Form-{{ section_id }}');
+              var quantitySelector = productRoot.querySelector('#Quantity-Form-{{ section_id }}') || productRoot.querySelector('.product-form__quantity');
               var sizeGuide = productRoot.querySelector('.sc-trigger-container--stitched');
 
               setStitchedSizeState(sizeOptions, stitched);
-              setQuantityState(quantitySelector, !stitched);
+              setQuantityState(quantitySelector, true);
 
               if (sizeGuide) sizeGuide.style.display = stitched ? '' : 'none';
             }
@@ -254,7 +297,18 @@
               if (event.target.contains(form)) updateLiningState();
             });
 
+            document.addEventListener('variant:changed', function(event) {
+              updateLiningState();
+            });
+
+            placeQuantitySelector();
             updateLiningState();
+            if (document.readyState === 'loading') {
+              document.addEventListener('DOMContentLoaded', function() {
+                placeQuantitySelector();
+                updateLiningState();
+              });
+            }
           })();
         </script>
 

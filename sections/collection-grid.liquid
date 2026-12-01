@@ -11,44 +11,62 @@
     }
   }
 
-  .image-grid {
+  .image-grid-{{ section.id }} {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat({{ section.settings.columns_mobile | default: 1 }}, 1fr);
+    gap: {{ section.settings.grid_gap | default: 0 }}px;
   }
 
   @media screen and (min-width: 750px) {
-    .image-grid {
-      grid-template-columns: 1fr 1fr;
+    .image-grid-{{ section.id }} {
+      grid-template-columns: repeat({{ section.settings.columns_desktop | default: 2 }}, 1fr);
     }
   }
 
-  .image-grid__item {
+  .image-grid-{{ section.id }} .image-grid__item {
     position: relative;
     overflow: hidden;
   }
 
-  .image-grid__media {
-    margin: 0;
-    padding: 0;
+  .image-grid-{{ section.id }} .image-grid__link {
+    position: relative;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    height: 100%;
   }
 
-  .image-grid__media img {
+  .image-grid-{{ section.id }} .image-grid__media {
+    margin: 0;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .image-grid-{{ section.id }} .image-grid__media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.5s ease;
   }
 
-  .image-grid__content {
+  .image-grid-{{ section.id }} .image-grid__link:hover .image-grid__media img {
+    transform: scale(1.03);
+  }
+
+  /* Overlay Content Styling */
+  .image-grid-{{ section.id }} .image-grid__content--overlay {
     position: absolute;
     bottom: 4rem;
     left: 3rem;
+    right: 3rem;
     color: white;
     z-index: 2;
-    text-align: left;
+    text-align: {{ section.settings.content_alignment | default: 'left' }};
   }
 
-  .image-grid__title {
+  .image-grid-{{ section.id }} .image-grid__content--overlay .image-grid__title {
     margin: 0 0 1.5rem 0;
     color: white;
     font-size: 2.4rem;
@@ -56,9 +74,9 @@
     text-transform: uppercase;
   }
 
-  .image-grid__button {
+  .image-grid-{{ section.id }} .image-grid__content--overlay .image-grid__button {
     display: inline-block;
-    padding: 4px 8px;
+    padding: 6px 14px;
     border: 1px solid white;
     background: transparent;
     color: white;
@@ -68,26 +86,68 @@
     transition: background 0.3s ease, color 0.3s ease;
   }
 
-  .image-grid__button:hover {
+  .image-grid-{{ section.id }} .image-grid__content--overlay .image-grid__button:hover {
     background: white;
     color: black;
   }
 
-  @media screen and (max-width: 768px) {
-    .image-grid__button {
-    font-size: 12px;
-  }
-  .image-grid__title {
-    font-size: 20px;
-  }
+  /* Below Image / Under Container Content Styling */
+  .image-grid-{{ section.id }} .image-grid__content--below {
+    position: relative;
+    padding: 1.5rem 0.5rem 0.5rem;
+    color: rgb(var(--color-foreground, 0, 0, 0));
+    text-align: {{ section.settings.content_alignment | default: 'left' }};
   }
 
+  .image-grid-{{ section.id }} .image-grid__content--below .image-grid__title {
+    margin: 0 0 1rem 0;
+    color: rgb(var(--color-foreground, 0, 0, 0));
+    font-size: 2rem;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+  }
+
+  .image-grid-{{ section.id }} .image-grid__content--below .image-grid__button {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid rgb(var(--color-foreground, 0, 0, 0));
+    background: transparent;
+    color: rgb(var(--color-foreground, 0, 0, 0));
+    text-decoration: none;
+    font-size: 14px;
+    text-transform: capitalize;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .image-grid-{{ section.id }} .image-grid__content--below .image-grid__button:hover {
+    background: rgb(var(--color-foreground, 0, 0, 0));
+    color: rgb(var(--color-background, 255, 255, 255));
+  }
+
+  @media screen and (max-width: 768px) {
+    .image-grid-{{ section.id }} .image-grid__content--overlay {
+      bottom: 2rem;
+      left: 1.5rem;
+      right: 1.5rem;
+    }
+    .image-grid-{{ section.id }} .image-grid__button {
+      font-size: 12px;
+      padding: 4px 10px;
+    }
+    .image-grid-{{ section.id }} .image-grid__title {
+      font-size: 18px;
+      margin-bottom: 1rem;
+    }
+  }
 {%- endstyle -%}
 
-<div class="section-{{ section.id }}-padding">
-  <div class="image-grid">
+<div class="section-{{ section.id }}-padding{% if section.settings.use_container %} page-width{% endif %}">
+  <div class="image-grid image-grid-{{ section.id }}">
     {%- for block in section.blocks -%}
       <div class="image-grid__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}
+          <a class="image-grid__link" href="{{ block.settings.link }}"{% if block.settings.title != blank %} aria-label="{{ block.settings.title | escape }}"{% endif %}>
+        {%- endif -%}
         <div class="image-grid__media">
           {%- if block.settings.image != blank -%}
             {{ block.settings.image | image_url: width: 1500 | image_tag: loading: 'lazy' }}
@@ -95,16 +155,21 @@
             {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
           {%- endif -%}
         </div>
-        <div class="image-grid__content">
+        <div class="image-grid__content image-grid__content--{{ section.settings.content_position | default: 'overlay' }}">
           {%- if block.settings.title != blank -%}
             <h2 class="image-grid__title">{{ block.settings.title }}</h2>
           {%- endif -%}
           {%- if block.settings.button_label != blank -%}
-            <a href="{{ block.settings.link }}" class="image-grid__button">
-              {{ block.settings.button_label }}
-            </a>
+            {%- if block.settings.link != blank -%}
+              <span class="image-grid__button">{{ block.settings.button_label }}</span>
+            {%- else -%}
+              <a href="{{ block.settings.link }}" class="image-grid__button">{{ block.settings.button_label }}</a>
+            {%- endif -%}
           {%- endif -%}
         </div>
+        {%- if block.settings.link != blank -%}
+          </a>
+        {%- endif -%}
       </div>
     {%- endfor -%}
   </div>
@@ -116,6 +181,92 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "header",
+      "content": "Grid Layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 2,
+      "label": "Number of columns on desktop"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ],
+      "default": "1",
+      "label": "Number of columns on mobile"
+    },
+    {
+      "type": "range",
+      "id": "grid_gap",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Grid spacing (gap)",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "use_container",
+      "label": "Put content in container (Page width)",
+      "default": false,
+      "info": "Constrain the grid within the site's container width instead of full width."
+    },
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "options": [
+        {
+          "value": "overlay",
+          "label": "Overlay on image"
+        },
+        {
+          "value": "below",
+          "label": "Below image / Under container"
+        }
+      ],
+      "default": "overlay",
+      "label": "Content placement"
+    },
+    {
+      "type": "select",
+      "id": "content_alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left",
+      "label": "Content alignment"
+    },
     {
       "type": "header",
       "content": "Section Spacing"
@@ -176,7 +327,7 @@
       "name": "Collection Grid",
       "blocks": [
         { "type": "grid_item" },
-        { "type": "grid_item" },
+        { "type": "grid_item" }
       ]
     }
   ]

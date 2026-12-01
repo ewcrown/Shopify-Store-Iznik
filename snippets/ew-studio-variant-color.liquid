@@ -1,0 +1,57 @@
+{%- liquid
+  assign is_studio = false
+  if request.path contains 'studio' or collection.tags contains 'studio' or product.tags contains 'studio'
+    assign is_studio = true
+  endif
+-%}
+
+{% if is_studio %}
+  {% if product.metafields.custom.color_code.value != blank and product.metafields.custom.color_code_name != blank %}
+  <div class="ew-pdp-variant-color">
+    <div class="ew-pdp-variant-color__label">
+      COLOUR: {{ product.metafields.custom.color_code_name | default: 'TEAL' }}
+    </div>
+    <div
+      class="ew-pdp-variant-color__swatch"
+      style="--variant-color: {{ product.metafields.custom.color_code.value | default: '#113b4a' }};"
+    >
+      <span></span>
+    </div>
+  </div>
+
+  <style>
+    .ew-pdp-variant-color {
+      margin: 2.4rem 0 0;
+    }
+    .ew-pdp-variant-color__label {
+      margin-bottom: 1.4rem;
+      color: #56162e;
+      font-family: "Jost", sans-serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .ew-pdp-variant-color__swatch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 5.2rem;
+      height: 5.2rem;
+      border-radius: 50%;
+      border: 1.5px solid #56162e;
+      padding: 0.45rem;
+      background-color: #ffffff;
+      box-sizing: border-box;
+    }
+    .ew-pdp-variant-color__swatch span {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--variant-color, #113b4a);
+      display: block;
+    }
+  </style>
+  {% endif %}
+{% endif %}

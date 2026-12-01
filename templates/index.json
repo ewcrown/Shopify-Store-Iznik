@@ -9,63 +9,82 @@
  */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "st_image_banner_BbDizg": {
+      "type": "st-image-banner",
       "blocks": {
-        "text_By7YU3": {
-          "type": "text",
+        "slide_7LUpFV": {
+          "type": "slide",
           "settings": {
-            "text": "New collection",
-            "text_style": "body"
+            "image": "shopify://shop_images/main_banner_copy_cc490f79-5f45-412b-9116-d6f478936dc9.jpg",
+            "mobile_image": "shopify://shop_images/MOBILE_BANNER_04599147-3e2f-4895-b462-f2091feee61f.jpg",
+            "eyebrow": "New collection",
+            "subtitle": "",
+            "heading": "",
+            "description": "<p>Refined Allure</p>",
+            "button_text": "SHOP NOW",
+            "button_style": true,
+            "button_link": "shopify://collections/unstitched"
           }
         },
-        "heading": {
-          "type": "heading",
+        "slide_Wd4dkA": {
+          "type": "slide",
           "settings": {
-            "heading": "&nbsp;Luxury, Thoughtfully Crafted.&nbsp;",
-            "heading_size": "h2"
+            "image": "shopify://shop_images/web-banner-a_jpg.jpg",
+            "mobile_image": "shopify://shop_images/mobile-web-banenr_ee6a2967-ba60-4a28-814d-c7d06b3c0527.jpg",
+            "eyebrow": "",
+            "subtitle": "",
+            "heading": "",
+            "description": "",
+            "button_text": "",
+            "button_style": false,
+            "button_link": ""
           }
         },
-        "button": {
-          "type": "buttons",
+        "slide_N68j4G": {
+          "type": "slide",
+          "disabled": true,
           "settings": {
-            "button_label_1": "Shop Now",
-            "button_link_1": "shopify://collections/velvet-26",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "image": "shopify://shop_images/main_banner_copy_f36502a3-e102-4de3-9d19-cbf320b64f32.jpg",
+            "mobile_image": "shopify://shop_images/MOBILE_BANNER_504546ec-478f-413c-934e-52d2d5c0f61a.jpg",
+            "eyebrow": "New collection",
+            "subtitle": "",
+            "heading": "",
+            "description": "<p>Timeless Elegance</p>",
+            "button_text": "SHOP NOW",
+            "button_style": true,
+            "button_link": "shopify://collections/the-viscose-jacquard-edit"
+          }
+        },
+        "slide_nXCzFa": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/web-banner-slider-20mb_1.jpg",
+            "mobile_image": "shopify://shop_images/mobile-banner-slider.png",
+            "eyebrow": "",
+            "subtitle": "",
+            "heading": "",
+            "description": "<p>Studio Iznik</p>",
+            "button_text": "SHOP NOW",
+            "button_style": true,
+            "button_link": "shopify://collections/studio-iznik"
           }
         }
       },
       "block_order": [
-        "text_By7YU3",
-        "heading",
-        "button"
+        "slide_7LUpFV",
+        "slide_Wd4dkA",
+        "slide_N68j4G",
+        "slide_nXCzFa"
       ],
-      "custom_css": [
-        "@media (max-width: 768px) {.banner__box {display: flex; flex-direction: column; justify-content: flex-end; height: 100%; margin-bottom: 10rem; }}",
-        ".banner__text,.banner__heading,.button {text-transform: uppercase;}",
-        ".banner__heading {margin-top: 0;}",
-        ".button {transition: 0.3s;}",
-        ".button:hover::after {box-shadow: 0 0 0 var(--buttons-border-width) rgba(var(--color-button), calc(1 - var(--buttons-border-opacity))) !important;}",
-        ".button:hover {--color-button: 255, 255, 255; --color-button-text: 0, 0, 0; --alpha-button-background: 1 !important;}"
-      ],
+      "name": "ST Hero Banner",
       "settings": {
-        "image": "shopify://shop_images/web-banner_c2d29e2f-6c5f-41a4-b811-c6a28b08d40b.png",
-        "image_mobile": "shopify://shop_images/mobile-banner_42c5d6ab-68b0-45c0-bbd6-e18549ea5768.png",
-        "banner_link": "",
-        "image_overlay_opacity": 10,
-        "image_height": "adapt",
-        "image_behavior": "none",
-        "desktop_content_position": "bottom-center",
-        "desktop_content_alignment": "center",
-        "show_text_box": false,
-        "color_scheme": "scheme-3",
-        "show_on_mobile": true,
-        "stack_images_on_mobile": false,
-        "mobile_content_alignment": "center",
-        "show_text_below": false
+        "desktop_height": 750,
+        "mobile_height": 600,
+        "overlay_color": "#3c0a1e",
+        "overlay_opacity": 35,
+        "autoplay": true,
+        "autoplay_speed": 5
       }
     },
     "rich_text_dij64C": {
@@ -74,14 +93,14 @@
         "heading_UTKAwT": {
           "type": "heading",
           "settings": {
-            "heading": "&nbsp;VELVET ’26&nbsp;",
+            "heading": "KHADDAR ’26",
             "heading_size": "h1"
           }
         },
         "text_E6CJfM": {
           "type": "text",
           "settings": {
-            "text": "<p>A collection of rich textures, intricate embroidery, and thoughtfully composed designs, bringing together timeless elegance and festive allure. Crafted for the wedding season.</p>"
+            "text": "<p>Winter dressing, reimagined through colour, texture and intricate detail. From expressive embroideries to refined finishing touches, each ensemble brings its own character to the season. Thoughtfully paired with elegant shawls, the collection offers a balance of contemporary appeal and understated elegance.</p>"
           }
         }
       },
@@ -109,7 +128,7 @@
         "grid_item_hmxxgd": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/unstotched_7022d0c0-27a3-4fa8-a69d-fcf1eb8dcbe0.png",
+            "image": "shopify://shop_images/unstotched_b66946e8-2948-485f-8f29-cd9020f6be0a.png",
             "title": "Unstitched",
             "button_label": "View Products",
             "link": "shopify://collections/unstitched"
@@ -118,7 +137,7 @@
         "grid_item_NrCpz8": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/formal-wearr_bc8ac93d-94f8-4e92-a436-3c9443e00b25.png",
+            "image": "shopify://shop_images/formal_a5b08d58-5773-4925-b327-b1d91042af07.png",
             "title": "Formal wear",
             "button_label": "View Products",
             "link": "shopify://collections/chinon-chiffon-vol-iii"
@@ -127,7 +146,7 @@
         "grid_item_A9YWNz": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/winter_04117b11-0a27-4413-983b-59a755492788.png",
+            "image": "shopify://shop_images/winter_24330075-c3a7-40d4-a57f-533a6248fee4.png",
             "title": "Winter Collection",
             "button_label": "View Products",
             "link": "shopify://collections/winter-collection"
@@ -136,7 +155,7 @@
         "grid_item_74WUKN": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/ready-to-wear_8034f961-97a0-409e-802c-703cc3bcd52d.png",
+            "image": "shopify://shop_images/rtw_52ae6315-baa4-449a-aaab-2b78d9555aeb.png",
             "title": "Ready to Wear",
             "button_label": "View Products",
             "link": "shopify://collections/pret"
@@ -151,6 +170,12 @@
       ],
       "name": "Collection Grid",
       "settings": {
+        "columns_desktop": 2,
+        "columns_mobile": "1",
+        "grid_gap": 0,
+        "use_container": false,
+        "content_position": "overlay",
+        "content_alignment": "left",
         "padding_top": 0,
         "padding_bottom": 0
       }
@@ -158,12 +183,14 @@
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "collection": "velvet-26",
+        "collection": "formals",
         "products_to_show": 3,
         "title": "New & Trending",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
+        "show_description_view_all": true,
+        "description_view_all_link": "",
         "description_style": "body",
         "columns_desktop": 3,
         "enable_desktop_slider": false,
@@ -177,7 +204,7 @@
         "show_vendor": false,
         "show_rating": false,
         "quick_add": "standard",
-        "show_on_mobile": false,
+        "show_on_mobile": true,
         "columns_mobile": "1",
         "swipe_on_mobile": true,
         "padding_top": 44,
@@ -204,11 +231,11 @@
         "buttons_d9myUj": {
           "type": "buttons",
           "settings": {
-            "button_label_1": "View All Collection",
-            "button_link_1": "shopify://collections",
+            "button_label_1": "View Collection",
+            "button_link_1": "shopify://pages/iznik-studio",
             "button_style_secondary_1": true,
             "button_label_2": "",
-            "button_link_2": "shopify://collections/viscose",
+            "button_link_2": "shopify://pages/iznik-studio",
             "button_style_secondary_2": false
           }
         }
@@ -221,14 +248,16 @@
       "custom_css": [
         ".banner__heading {text-transform: uppercase;}",
         ".banner__box .banner__text {text-transform: uppercase;}",
+        "@media (max-width: 800px) {.banner__box {bottom: -30%; }}",
         ".button {transition: 0.3s; padding: 8px 14px;}",
         ".button:hover::after {box-shadow: 0 0 0 var(--buttons-border-width) rgba(var(--color-button), calc(1 - var(--buttons-border-opacity))) !important;}",
         ".button:hover {--color-button: 255, 255, 255; --color-button-text: 0, 0, 0; --alpha-button-background: 1 !important;}"
       ],
       "name": "t:sections.image-banner.presets.name",
       "settings": {
-        "image": "shopify://shop_images/image-banner_copy_jpg.jpg",
-        "banner_link": "",
+        "image": "shopify://shop_images/studio-hero-banner-10mb.png",
+        "image_mobile": "shopify://shop_images/studio-hero-mobile-banner_c92667cb-4377-4e67-8da9-2b6beea8334d.png",
+        "banner_link": "shopify://pages/iznik-studio",
         "image_overlay_opacity": 0,
         "image_height": "adapt",
         "image_behavior": "none",
@@ -236,7 +265,7 @@
         "desktop_content_alignment": "left",
         "show_text_box": false,
         "color_scheme": "scheme-3",
-        "show_on_mobile": false,
+        "show_on_mobile": true,
         "stack_images_on_mobile": true,
         "mobile_content_alignment": "center",
         "show_text_below": false
@@ -295,25 +324,33 @@
         "product_Lt6hrF": {
           "type": "product",
           "settings": {
-            "product": "cc-100-embroidered-chiffon"
+            "product": "ue-716-embroidered-ramen-silk",
+            "custom_image": "shopify://shop_images/STYLE_EDIT_1.jpg",
+            "video": "shopify://files/videos/1_4a83f9a0-cb1d-4137-accf-af31ed9e8b4b.mp4"
           }
         },
         "product_mCy8wW": {
           "type": "product",
           "settings": {
-            "product": "cc-101-embroidered-chiffon"
+            "product": "ue-748",
+            "custom_image": "shopify://shop_images/STYLIE_EDIT_2nd_06c46263-12f8-4486-adba-fcadaafc85f8.jpg",
+            "video": "shopify://files/videos/2.MP4"
           }
         },
         "product_fKPmnq": {
           "type": "product",
           "settings": {
-            "product": "cc-102-embroidered-chiffon"
+            "product": "ue-762-embroidered-khaddar",
+            "custom_image": "shopify://shop_images/style-edit-3.jpg",
+            "video": "shopify://files/videos/3_d5759b4e-28ac-49c2-8e82-8bc00cdea754.mp4"
           }
         },
         "product_YkL3jb": {
           "type": "product",
           "settings": {
-            "product": "cc-103-plain-chiffon"
+            "product": "cc-111-embroidered-chiffon",
+            "custom_image": "shopify://shop_images/STYLIE_EDIT_4th_2e8004c9-454a-4b49-b8ef-c29772121522.jpg",
+            "video": "shopify://files/videos/4.MOV"
           }
         }
       },
@@ -336,7 +373,7 @@
     }
   },
   "order": [
-    "image_banner",
+    "st_image_banner_BbDizg",
     "rich_text_dij64C",
     "collection_grid_m7Yd7y",
     "featured_collection",

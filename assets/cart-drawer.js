@@ -26,6 +26,9 @@ class CartDrawer extends HTMLElement {
   }
 
   open(triggeredBy) {
+    try { this.querySelector('cart-drawer-items')?.cleanOrphanAddons?.(); } catch(e) {}
+    this.querySelector('[data-order-note-drawer]')?.classList.remove('is-open');
+    this.querySelector('[data-order-note-drawer]')?.setAttribute('aria-hidden', 'true');
     if (triggeredBy) this.setActiveElement(triggeredBy);
     const cartDrawerNote = this.querySelector('[id^="Details-"] summary');
     if (cartDrawerNote && !cartDrawerNote.hasAttribute('role')) this.setSummaryAccessibility(cartDrawerNote);
@@ -50,6 +53,8 @@ class CartDrawer extends HTMLElement {
   }
 
   close() {
+    this.querySelector('[data-order-note-drawer]')?.classList.remove('is-open');
+    this.querySelector('[data-order-note-drawer]')?.setAttribute('aria-hidden', 'true');
     this.classList.remove('active');
     removeTrapFocus(this.activeElement);
     document.body.classList.remove('overflow-hidden');

@@ -12,7 +12,7 @@
     "banner": {
       "type": "main-collection-banner",
       "settings": {
-        "show_collection_description": false,
+        "show_collection_description": true,
         "show_collection_image": false,
         "color_scheme": "scheme-1"
       }
@@ -21,7 +21,7 @@
       "type": "main-collection-product-grid",
       "settings": {
         "products_per_page": 16,
-        "columns_desktop": 4,
+        "columns_desktop": 3,
         "columns_mobile": "2",
         "color_scheme": "scheme-1",
         "image_ratio": "adapt",
@@ -36,10 +36,68 @@
         "padding_top": 8,
         "padding_bottom": 36
       }
+    },
+    "image_with_text_bfaxYa": {
+      "type": "image-with-text",
+      "blocks": {
+        "caption_9rVGFK": {
+          "type": "caption",
+          "settings": {
+            "caption": "FROM THE STUDIO",
+            "text_style": "caption-with-letter-spacing",
+            "text_size": "medium"
+          }
+        },
+        "heading_nBMqaD": {
+          "type": "heading",
+          "settings": {
+            "heading": "THE ART OF EASE",
+            "heading_size": "h1"
+          }
+        },
+        "text_G6JGac": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Defined by quiet forms and tactile expression, each silhouette finds its balance between structure and ease. Rooted in natural fabrics and a modern sensibility, Studio Iznik brings a fresh perspective to the everyday wardrobe.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_AjEYwQ": {
+          "type": "button",
+          "settings": {
+            "button_label": "DISCOVER THE STORY",
+            "button_link": "shopify://pages/studio-story",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "caption_9rVGFK",
+        "heading_nBMqaD",
+        "text_G6JGac",
+        "button_AjEYwQ"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/Original_Linen_Khaddar_campaign_photograph.jpg",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "center",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 100,
+        "padding_bottom": 100
+      }
     }
   },
   "order": [
     "banner",
-    "product-grid"
+    "product-grid",
+    "image_with_text_bfaxYa"
   ]
 }

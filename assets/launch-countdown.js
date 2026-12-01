@@ -66,7 +66,23 @@
     const remaining = launchAt - Date.now();
     const active = remaining > 0;
     root.toggleAttribute('data-launch-pending', active);
-    const label = remaining > 24 * 60 * 60 * 1000 ? 'Launching Tomorrow' : 'Launching Today';
+    
+const now = new Date();
+const launchDate = new Date(launchAt);
+
+const todayStart = new Date(
+  now.getFullYear(),
+  now.getMonth(),
+  now.getDate()
+);
+
+const tomorrowStart = new Date(todayStart);
+tomorrowStart.setDate(tomorrowStart.getDate() + 1);
+
+const label = launchDate < tomorrowStart
+  ? 'Launching Today'
+  : 'Launching Tomorrow';
+
     const timer = timers.get(root) || root.querySelector('[data-launch-countdown]');
 
     if (timer) {

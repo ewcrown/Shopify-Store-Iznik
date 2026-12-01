@@ -1,6 +1,14 @@
 <!doctype html>
 <html class="js" lang="{{ request.locale.iso_code }}">
   <head>
+ {% comment %}Tapita SEO Schema{% endcomment %}{%- include 'tapita-seo-schema' -%} 
+
+  
+
+  
+
+  
+
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -26,7 +34,7 @@
       <meta name="description" content="{{ page_description | escape }}">
     {% endif %}
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', page_description: page_description, page_title: page_title  %}
 
     <script src="{{ 'constants.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'pubsub.js' | asset_url }}" defer="defer"></script>
@@ -48,6 +56,11 @@
       assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
       assign body_font_bold_italic = body_font_bold | font_modify: 'style', 'italic'
     %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Marcellus&display=swap" rel="stylesheet">
+
 
     {% style %}
       {{ settings.type_body_font | font_face: font_display: 'swap' }}
@@ -267,6 +280,7 @@
       {{ 'component-price.css' | asset_url | stylesheet_tag }}
       {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
+    
 
     {%- unless settings.type_body_font.system? -%}
       {% comment %}theme-check-disable AssetPreload{% endcomment %}
@@ -298,9 +312,35 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+
+    {%- liquid
+      assign is_studio = false
+      if request.path contains 'studio' or collection.tags contains 'studio' or product.tags contains 'studio'
+        assign is_studio = true
+      endif
+    -%}
+    {{ 'ew-styles.css' | asset_url | stylesheet_tag }}
+    {{ 'ew-vimeo-gallery.css' | asset_url | stylesheet_tag }}
+
+    {% if is_studio %}
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Marcellus&display=swap');
+      </style>
+      {{ 'ew-iznik-studio-styles.css' | asset_url | stylesheet_tag }}
+    {% else %}
+      <style>
+        .template-product:not(.template-studio-product) {
+          .collection {
+            display:none;
+          }
+        }
+      </style>
+    {% endif %}
   </head>
 
-  <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+
+
+  <body class="template-{{template.name}} {% if is_studio %} template-studio-{{template.suffix}} template-studio-{{template.name}} template-studio-studio {% endif %} gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>
@@ -309,14 +349,25 @@
       {%- render 'cart-drawer' -%}
     {%- endif -%}
 
-    {% sections 'header-group' %}
+
+    {% if is_studio %}
+      {% sections 'header-studio' %}
+    {% else %}
+      {% sections 'header-group' %}
+    {% endif %}
 
     <main id="MainContent" class="content-for-layout focus-none" role="main" tabindex="-1">
-      {% render 'breadcrumbs' %}
+      {% unless is_studio %}
+        {% render 'breadcrumbs' %}
+      {% endunless %}
       {{ content_for_layout }}
     </main>
 
-    {% sections 'footer-group' %}
+    {% if is_studio %}
+      {% sections 'footer-studio' %}
+    {% else %}
+      {% sections 'footer-group' %}
+    {% endif %}
 
     <ul hidden>
       <li id="a11y-refresh-page-message">{{ 'accessibility.refresh_page' | t }}</li>

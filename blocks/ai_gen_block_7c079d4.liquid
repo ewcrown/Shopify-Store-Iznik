@@ -1,0 +1,226 @@
+{% doc %}
+  @prompt
+    Create a responsive Shopify section matching the reference image. Add a centered “SHOP THE LOOK” heading, two overlapping fashion images with offset positioning, and a centered “BE INSPIRED” heading with a short description below. Match the spacing, typography, image sizes, colors, and minimalist aesthetic. Ensure the layout is responsive on mobile and desktop, with editable images, headings, and text in the Shopify theme editor., left image height should be larger than the right one , cool but right one needs to be vertically centered to the left image
+{% enddoc %}
+{% assign ai_gen_id = block.id | replace: '_', '' | downcase %}
+
+{% style %}
+  .ai-look-{{ ai_gen_id }} {
+    display: block;
+    width: {{ block.settings.desktop_width_percent }}%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: {{ block.settings.section_padding }}px 20px;
+    color: {{ block.settings.text_color }};
+    background: {{ block.settings.background_color }};
+    text-align: center;
+  }
+
+  .ai-look-{{ ai_gen_id }}__inner {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ai-look-{{ ai_gen_id }}__top-heading,
+  .ai-look-{{ ai_gen_id }}__bottom-heading {
+    margin: 0;
+    color: inherit;
+    font-family: inherit;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .ai-look-{{ ai_gen_id }}__top-heading {
+    margin-bottom: 38px;
+    font-size: clamp(20px, 2.2vw, 30px);
+  }
+
+  .ai-look-{{ ai_gen_id }}__gallery {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 920px;
+    margin: 0 auto 48px;
+  }
+
+  .ai-look-{{ ai_gen_id }}__image {
+    position: relative;
+    display: block;
+    width: 43%;
+    overflow: hidden;
+    background: #f2f0ed;
+  }
+
+  .ai-look-{{ ai_gen_id }}__image--one {
+    z-index: 1;
+  }
+
+  .ai-look-{{ ai_gen_id }}__image--two {
+    z-index: 2;
+    margin-left: -6%;
+  }
+
+  .ai-look-{{ ai_gen_id }}__image--one img,
+  .ai-look-{{ ai_gen_id }}__image--one .ai-look-{{ ai_gen_id }}__placeholder {
+    aspect-ratio: 0.68;
+  }
+
+  .ai-look-{{ ai_gen_id }}__image--two img,
+  .ai-look-{{ ai_gen_id }}__image--two .ai-look-{{ ai_gen_id }}__placeholder {
+    aspect-ratio: 0.82;
+  }
+
+  .ai-look-{{ ai_gen_id }}__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .ai-look-{{ ai_gen_id }}__placeholder {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    background: #f2f0ed;
+  }
+
+  .ai-look-{{ ai_gen_id }}__placeholder svg {
+    width: 100%;
+    height: 100%;
+    color: #8a827d;
+  }
+
+  .ai-look-{{ ai_gen_id }}__empty {
+    position: absolute;
+    right: 8px;
+    bottom: 12px;
+    left: 8px;
+    color: #4b4643;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .ai-look-{{ ai_gen_id }}__bottom-heading {
+    margin-bottom: 12px;
+    font-size: clamp(24px, 3vw, 38px);
+  }
+
+  .ai-look-{{ ai_gen_id }}__description {
+    max-width: 540px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .ai-look-{{ ai_gen_id }}__description p {
+    margin: 0;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ai-look-{{ ai_gen_id }} {
+      padding: {{ block.settings.mobile_padding }}px 16px;
+    }
+
+    .ai-look-{{ ai_gen_id }}__top-heading {
+      margin-bottom: 24px;
+    }
+
+    .ai-look-{{ ai_gen_id }}__gallery {
+      margin-bottom: 34px;
+    }
+
+    .ai-look-{{ ai_gen_id }}__image {
+      width: 49%;
+    }
+
+    .ai-look-{{ ai_gen_id }}__image--two {
+      margin-left: -7%;
+    }
+
+    .ai-look-{{ ai_gen_id }}__bottom-heading {
+      margin-bottom: 10px;
+    }
+
+    .ai-look-{{ ai_gen_id }}__description {
+      font-size: 14px;
+    }
+  }
+{% endstyle %}
+
+<section class="ai-look-{{ ai_gen_id }}" {{ block.shopify_attributes }}>
+  <div class="ai-look-{{ ai_gen_id }}__inner">
+    {% if block.settings.top_heading != blank %}
+      <h2 class="ai-look-{{ ai_gen_id }}__top-heading">{{ block.settings.top_heading | escape }}</h2>
+    {% endif %}
+
+    <div class="ai-look-{{ ai_gen_id }}__gallery">
+      <div class="ai-look-{{ ai_gen_id }}__image ai-look-{{ ai_gen_id }}__image--one">
+      {% if block.settings.link_two != blank %}
+        <a href="{{ block.settings.link_two }}">
+        {% if block.settings.image_one != blank %}
+          <img src="{{ block.settings.image_one | image_url: width: 1000 }}" alt="{{ block.settings.image_one.alt | escape }}" loading="lazy" width="{{ block.settings.image_one.width }}" height="{{ block.settings.image_one.height }}">
+        {% else %}
+          <div class="ai-look-{{ ai_gen_id }}__placeholder">
+            {{ 'image' | placeholder_svg_tag }}
+            <span class="ai-look-{{ ai_gen_id }}__empty">Add the first fashion image</span>
+          </div>
+        {% endif %}
+         </a>
+         {% endif %}
+      </div>
+      <div class="ai-look-{{ ai_gen_id }}__image ai-look-{{ ai_gen_id }}__image--two">
+      {% if block.settings.link_two != blank %}
+        <a href="{{ block.settings.link_two }}">
+        {% if block.settings.image_two != blank %}
+          <img src="{{ block.settings.image_two | image_url: width: 1000 }}" alt="{{ block.settings.image_two.alt | escape }}" loading="lazy" width="{{ block.settings.image_two.width }}" height="{{ block.settings.image_two.height }}">
+        {% else %}
+          <div class="ai-look-{{ ai_gen_id }}__placeholder">
+            {{ 'image' | placeholder_svg_tag }}
+            <span class="ai-look-{{ ai_gen_id }}__empty">Add the second fashion image</span>
+          </div>
+        {% endif %}
+         </a>
+         {% endif %}
+      </div>
+    </div>
+
+    {% if block.settings.bottom_heading != blank %}
+      <h2 class="ai-look-{{ ai_gen_id }}__bottom-heading">{{ block.settings.bottom_heading | escape }}</h2>
+    {% endif %}
+    {% if block.settings.description != blank %}
+      <div class="ai-look-{{ ai_gen_id }}__description">{{ block.settings.description }}</div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop the look",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "top_heading", "label": "Top heading", "default": "SHOP THE LOOK" },
+    { "type": "image_picker", "id": "image_one", "label": "First image" },
+    { "type": "url", "id": "link_one", "label": "Second image Link" },
+    { "type": "image_picker", "id": "image_two", "label": "Second image" },
+    { "type": "url", "id": "link_two", "label": "First image Link" },
+    { "type": "text", "id": "bottom_heading", "label": "Bottom heading", "default": "BE INSPIRED" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "Discover effortless style and find inspiration in every detail." },
+    { "type": "header", "content": "Appearance" },
+    { "type": "range", "id": "desktop_width_percent", "label": "Desktop width", "min": 50, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "section_padding", "label": "Desktop vertical spacing", "min": 20, "max": 100, "step": 5, "unit": "px", "default": 60 },
+    { "type": "range", "id": "mobile_padding", "label": "Mobile vertical spacing", "min": 15, "max": 75, "step": 5, "unit": "px", "default": 35 },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#56162E" }
+  ],
+  "presets": [{ "name": "Shop the look" }],
+  "tag": null,
+  "class": "shop-the-look-block"
+}
+{% endschema %}

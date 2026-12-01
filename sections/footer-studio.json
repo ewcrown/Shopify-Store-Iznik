@@ -1,0 +1,74 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand_information_tkDGRX": {
+          "type": "brand_information",
+          "settings": {
+            "show_social": true
+          }
+        },
+        "link_list_TkbnrK": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Information",
+            "menu": "footer1"
+          }
+        },
+        "link_list_YWJYiV": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Customer Care",
+            "menu": "footer2"
+          }
+        },
+        "link_list_PYi7FN": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Policies",
+            "menu": "footer3"
+          }
+        }
+      },
+      "block_order": [
+        "brand_information_tkDGRX",
+        "link_list_TkbnrK",
+        "link_list_YWJYiV",
+        "link_list_PYi7FN"
+      ],
+      "custom_css": [
+        ".footer__blocks-wrapper,.footer-block--newsletter {flex: 1; max-width: 50%;}",
+        ".footer-block--newsletter {align-items: unset; margin-top: 0; max-width: 400px;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-71d539d3-d2b7-41d6-894f-ecbd540fd5cc",
+        "newsletter_enable": true,
+        "newsletter_heading": "Sign up and get extra 5% off",
+        "enable_follow_on_shop": true,
+        "show_social": true,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": false,
+        "show_policy": false,
+        "margin_top": 0,
+        "padding_top": 24,
+        "padding_bottom": 20
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

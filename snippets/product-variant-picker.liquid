@@ -44,7 +44,15 @@
         </fieldset>
       {%- elsif picker_type == 'button' -%}
         <fieldset class="js product-form__input product-form__input--pill">
-          {% comment %} <legend class="form__label">{{ option.name }}</legend> {% endcomment %}
+          {%- assign option_name_downcase = option.name | downcase -%}
+          {%- if product.tags contains 'studio' and option_name_downcase contains 'size' -%}
+            <div class="studio-size-header">
+              <span class="studio-size-header__label">SELECT SIZE</span>
+              {% render 'size-chart-popup', is_studio: true %}
+            </div>
+          {%- else -%}
+            {% comment %} <legend class="form__label">{{ option.name }}</legend> {% endcomment %}
+          {%- endif -%}
           {% render 'product-variant-options',
             product: product,
             option: option,
@@ -91,4 +99,7 @@
       {{ product.selected_or_first_available_variant | json }}
     </script>
   </variant-selects>
+{%- endunless -%}
+{%- unless product.tags contains 'studio' -%}
+  {% render 'size-chart-popup' %}
 {%- endunless -%}

@@ -41,42 +41,87 @@
         "padding_bottom": 24
       }
     },
+    "rich_text_eRtezT": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_bWxxEN": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Welcome to IZNIK. We are committed to providing you with a seamless shopping experience, from discovering your favorite designs to receiving your order. Below, you will find answers to our most frequently asked questions.",
+            "heading_size": "h1"
+          }
+        },
+        "text_fy4aNb": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Welcome to IZNIK. We are committed to providing you with a seamless shopping experience, from discovering your favorite designs to receiving your order. Below, you will find answers to our most frequently asked questions.</p>"
+          }
+        },
+        "button_jUWK8d": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_bWxxEN",
+        "text_fy4aNb",
+        "button_jUWK8d"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
     "collapsible_content_J6hzwy": {
       "type": "collapsible-content",
       "blocks": {
         "collapsible_row_wNeWeY": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Is an account necessary to place an order?",
+            "heading": "How can I place an order?",
             "icon": "none",
-            "row_content": "<p>No, you can check out as a guest. However, creating a SOLA account enhances your shopping experience by enabling faster checkout, saved addresses, order tracking, order history, and the ability to initiate exchange requests through the SOLA Customer Portal.</p>",
+            "row_content": "<p>Browse our collection, select your desired outfit, review the product details, and add the item to your shopping bag. Proceed to checkout and provide your delivery information to complete your order.</p>",
             "page": ""
           }
         },
         "collapsible_row_FXXd4R": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "What if I forget my password?",
+            "heading": "Can I modify or cancel my order after placing it?",
             "icon": "none",
-            "row_content": "<p>Click on Forgot Password on the login page, enter your registered email address, and follow the reset link sent to your email.</p>",
+            "row_content": "<p>Orders can only be modified or cancelled before processing or dispatch, subject to availability. Please contact our customer care team as soon as possible if you require assistance.</p>",
             "page": ""
           }
         },
         "collapsible_row_WNjnJx": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "How can I update my shipping or billing address?",
+            "heading": "How will I know if my order has been confirmed?",
             "icon": "none",
-            "row_content": "<p>Sign in to your account and open the Addresses section to edit, delete, or add a new address before placing an order.</p>",
+            "row_content": "<p>Once your order has been successfully placed, you will receive an order confirmation through your registered contact details. Please retain your order number for future reference.</p>",
             "page": ""
           }
         },
         "collapsible_row_H6AqBh": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Where can I view my order history?",
+            "heading": "What payment methods do you accept?",
             "icon": "none",
-            "row_content": "<p>Log in to your account and visit the Dashboard to view your complete order history.</p>",
+            "row_content": "<p>Available payment methods are displayed at checkout. Please refer to the options provided on our official website when completing your purchase.</p>",
             "page": ""
           }
         }
@@ -98,7 +143,7 @@
       "name": "t:sections.collapsible_content.presets.name",
       "settings": {
         "caption": "",
-        "heading": "<strong>My Account</strong>",
+        "heading": "&nbsp;<strong>1. Orders & Payments</strong>&nbsp;",
         "heading_size": "h2",
         "heading_alignment": "left",
         "layout": "none",
@@ -117,32 +162,33 @@
         "collapsible_row_MbrkTC": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "Is an account necessary to place an order?",
+            "heading": "Are your outfits stitched or unstitched?",
             "icon": "none",
-            "row_content": "<p>No, you can check out as a guest. However, creating a SOLA account enhances your shopping experience by enabling faster checkout, saved addresses, order tracking, order history, and the ability to initiate exchange requests through the SOLA Customer Portal.</p>",
+            "row_content": "<p>Our collections may include stitched, unstitched, and ready-to-wear designs. Please refer to the individual product description for the exact details of each outfit.</p>",
             "page": ""
           }
         },
         "collapsible_row_jV3wxx": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "What if I forget my password?",
+            "heading": "Where can I find fabric and product details?",
             "icon": "none",
-            "row_content": "<p>Click on Forgot Password on the login page, enter your registered email address, and follow the reset link sent to your email.</p>",
+            "row_content": "<p>Detailed information regarding fabric composition, design, embellishments, included pieces, and other product specifications is provided on the relevant product page.</p>",
             "page": ""
           }
         },
         "collapsible_row_imhf8W": {
           "type": "collapsible_row",
           "settings": {
-            "heading": "How can I update my shipping or billing address?",
+            "heading": "Are the product colors exactly as shown in the images?",
             "icon": "none",
-            "row_content": "<p>Sign in to your account and open the Addresses section to edit, delete, or add a new address before placing an order.</p>",
+            "row_content": "<p>We make every effort to represent our products as accurately as possible. However, slight variations in color may occur due to photography, lighting conditions, and individual screen settings.</p>",
             "page": ""
           }
         },
         "collapsible_row_J38UWr": {
           "type": "collapsible_row",
+          "disabled": true,
           "settings": {
             "heading": "Where can I view my order history?",
             "icon": "none",
@@ -168,7 +214,291 @@
       "name": "t:sections.collapsible_content.presets.name",
       "settings": {
         "caption": "",
-        "heading": "<strong>Order</strong>",
+        "heading": "&nbsp;<strong>2. Products & Collections</strong>&nbsp;",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "",
+        "color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 4,
+        "padding_bottom": 36
+      }
+    },
+    "collapsible_content_jyzcdK": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_HPbxM6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How do I select the correct size?",
+            "icon": "none",
+            "row_content": "<p>Please consult the size chart on the relevant product page before placing your order. If you require further assistance, our customer care team will be happy to guide you.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_CmL7HB": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer custom sizing or alterations?",
+            "icon": "none",
+            "row_content": "<p>Customization and alteration services may vary by collection. Please contact our team before placing your order to confirm availability.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_XtntB6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Are the product colors exactly as shown in the images?",
+            "icon": "none",
+            "row_content": "<p>We make every effort to represent our products as accurately as possible. However, slight variations in color may occur due to photography, lighting conditions, and individual screen settings.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_a4zEUb": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "heading": "Where can I view my order history?",
+            "icon": "none",
+            "row_content": "<p>Log in to your account and visit the Dashboard to view your complete order history.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_HPbxM6",
+        "collapsible_row_CmL7HB",
+        "collapsible_row_XtntB6",
+        "collapsible_row_a4zEUb"
+      ],
+      "custom_css": [
+        ".accordion summary {background: none;}",
+        ".collapsible-content__heading {margin-bottom: 0rem;}",
+        ".collapsible-content-wrapper-narrow {max-width: 1000px;}",
+        ".collapsible-content summary:hover .accordion__title {text-decoration: none;}",
+        ".accordion__title {font-size: 18px;}",
+        "@media (max-width: 768px) {.accordion__title {font-size: 16px; }}"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "&nbsp;<strong>3. Sizing & Availability</strong>&nbsp;",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "",
+        "color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 4,
+        "padding_bottom": 36
+      }
+    },
+    "collapsible_content_jjahJU": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_cEq8yA": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer nationwide delivery in Pakistan?",
+            "icon": "none",
+            "row_content": "<p>Yes, we offer nationwide delivery across Pakistan. Applicable delivery charges, if any, will be displayed during checkout or communicated through our official ordering channels.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_zNemtG": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How long will my order take to arrive?",
+            "icon": "none",
+            "row_content": "<p>Delivery timelines depend on the product category and order processing requirements. Unstitched, pret, and ready-to-ship orders are generally dispatched within one week, while stitched orders may require up to five weeks for dispatch. Transit times may vary depending on the delivery location.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_FgBnny": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer international shipping?",
+            "icon": "none",
+            "row_content": "<p>Yes, international shipping is available. Shipping charges and delivery estimates depend on the destination and package specifications and will be provided during checkout, where applicable.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_VxcegC": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I track my order?",
+            "icon": "none",
+            "row_content": "<p>Once your order has been dispatched, you will receive a shipping confirmation with tracking details, where available. You can use these details to follow your shipment's progress.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_cEq8yA",
+        "collapsible_row_zNemtG",
+        "collapsible_row_FgBnny",
+        "collapsible_row_VxcegC"
+      ],
+      "custom_css": [
+        ".accordion summary {background: none;}",
+        ".collapsible-content__heading {margin-bottom: 0rem;}",
+        ".collapsible-content-wrapper-narrow {max-width: 1000px;}",
+        ".collapsible-content summary:hover .accordion__title {text-decoration: none;}",
+        ".accordion__title {font-size: 18px;}",
+        "@media (max-width: 768px) {.accordion__title {font-size: 16px; }}"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "&nbsp;<strong>4. Shipping & Delivery</strong>&nbsp;",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "",
+        "color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 4,
+        "padding_bottom": 36
+      }
+    },
+    "collapsible_content_CgyziP": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_DAXUcU": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What is your exchange policy?",
+            "icon": "none",
+            "row_content": "<p>Eligible domestic purchases may be exchanged within seven days of delivery, subject to the conditions outlined in our official exchange policy. Items must meet the applicable eligibility and condition requirements.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_G9XPag": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Can I return or exchange a sale item?",
+            "icon": "none",
+            "row_content": "<p>Sale and discounted items are generally not eligible for return or exchange, except where an exception applies under our official policy or applicable law.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_3xHUmf": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Do you offer refunds?",
+            "icon": "none",
+            "row_content": "<p>Cash refunds are generally not available. Where a refund is approved under our policy, the applicable resolution may be provided as store credit. Please consult our official refund policy for complete terms.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_VK6KLz": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "What should I do if I receive a damaged, defective, or incorrect item?",
+            "icon": "none",
+            "row_content": "<p>Please contact our customer care team promptly after receiving your order. Include your order number and clear photographs of the item so that we can review the issue and advise you on the next steps.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_DAXUcU",
+        "collapsible_row_G9XPag",
+        "collapsible_row_3xHUmf",
+        "collapsible_row_VK6KLz"
+      ],
+      "custom_css": [
+        ".accordion summary {background: none;}",
+        ".collapsible-content__heading {margin-bottom: 0rem;}",
+        ".collapsible-content-wrapper-narrow {max-width: 1000px;}",
+        ".collapsible-content summary:hover .accordion__title {text-decoration: none;}",
+        ".accordion__title {font-size: 18px;}",
+        "@media (max-width: 768px) {.accordion__title {font-size: 16px; }}"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "&nbsp;<strong>5. Exchanges & Returns</strong>&nbsp;",
+        "heading_size": "h2",
+        "heading_alignment": "left",
+        "layout": "none",
+        "container_color_scheme": "",
+        "color_scheme": "",
+        "open_first_collapsible_row": false,
+        "image_ratio": "adapt",
+        "desktop_layout": "image_second",
+        "padding_top": 4,
+        "padding_bottom": 36
+      }
+    },
+    "collapsible_content_NpNFGj": {
+      "type": "collapsible-content",
+      "blocks": {
+        "collapsible_row_bQ3bPF": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "How can I contact IZNIK?",
+            "icon": "none",
+            "row_content": "<p>Our customer care team is available to assist you with product inquiries, order updates, and other shopping-related questions.</p><p>·\t<strong>WhatsApp / Phone:</strong> +92 306 0412412</p><p>·\t<strong>Email:</strong> <a href=\"mailto:help@iznikfashions.com\">help@iznikfashions.com</a></p><p>·\t<strong>Website:</strong> <a href=\"https://iznikfashions.com/\">https://iznikfashions.com/</a></p><p>When contacting us about an existing order, please include your order number to help us assist you more efficiently.</p><p><br/></p><p><em>For the most accurate and up-to-date information, please refer to the relevant product page and our official shipping, exchange, and refund policies.</em></p><p><br/></p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_bMCa36": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "heading": "Can I return or exchange a sale item?",
+            "icon": "none",
+            "row_content": "<p>Sale and discounted items are generally not eligible for return or exchange, except where an exception applies under our official policy or applicable law.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_UwcDmt": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "heading": "Do you offer refunds?",
+            "icon": "none",
+            "row_content": "<p>Cash refunds are generally not available. Where a refund is approved under our policy, the applicable resolution may be provided as store credit. Please consult our official refund policy for complete terms.</p>",
+            "page": ""
+          }
+        },
+        "collapsible_row_JkLLzB": {
+          "type": "collapsible_row",
+          "disabled": true,
+          "settings": {
+            "heading": "What should I do if I receive a damaged, defective, or incorrect item?",
+            "icon": "none",
+            "row_content": "<p>Please contact our customer care team promptly after receiving your order. Include your order number and clear photographs of the item so that we can review the issue and advise you on the next steps.</p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "collapsible_row_bQ3bPF",
+        "collapsible_row_bMCa36",
+        "collapsible_row_UwcDmt",
+        "collapsible_row_JkLLzB"
+      ],
+      "custom_css": [
+        ".accordion summary {background: none;}",
+        ".collapsible-content__heading {margin-bottom: 0rem;}",
+        ".collapsible-content-wrapper-narrow {max-width: 1000px;}",
+        ".collapsible-content summary:hover .accordion__title {text-decoration: none;}",
+        ".accordion__title {font-size: 18px;}",
+        "@media (max-width: 768px) {.accordion__title {font-size: 16px; }}"
+      ],
+      "name": "t:sections.collapsible_content.presets.name",
+      "settings": {
+        "caption": "",
+        "heading": "&nbsp;<strong>6. Customer Support</strong>&nbsp;",
         "heading_size": "h2",
         "heading_alignment": "left",
         "layout": "none",
@@ -185,7 +515,12 @@
   "order": [
     "main",
     "rich_text_yrwHW4",
+    "rich_text_eRtezT",
     "collapsible_content_J6hzwy",
-    "collapsible_content_rwCfJ8"
+    "collapsible_content_rwCfJ8",
+    "collapsible_content_jyzcdK",
+    "collapsible_content_jjahJU",
+    "collapsible_content_CgyziP",
+    "collapsible_content_NpNFGj"
   ]
 }

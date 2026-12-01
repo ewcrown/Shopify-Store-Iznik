@@ -1,0 +1,495 @@
+
+{% style %}
+  #shopify-section-{{ section.id }} .retailer-directory {
+    padding: {{ section.settings.padding_top }}px 24px {{ section.settings.padding_bottom }}px;
+    background: {{ section.settings.background_color }};
+    color: {{ section.settings.text_color }};
+    --retailer-accent: {{ section.settings.accent_color }};
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__container {
+    max-width: {{ section.settings.max_width }}px;
+    margin: 0 auto;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__header {
+    max-width: 760px;
+    margin: 0 auto 48px;
+    text-align: center;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__heading {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    color: {{ section.settings.heading_color }};
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__description {
+    margin: 0;
+    color: {{ section.settings.muted_color }};
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__description p {
+    margin: 0 0 12px;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__description p:last-child {
+    margin-bottom: 0;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__city {
+    margin-top: 44px;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__city-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 22px;
+    font-size: 23px;
+    font-weight: 650;
+    line-height: 1.3;
+    color: {{ section.settings.heading_color }};
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__city-heading::before {
+    content: "";
+    display: block;
+    width: 4px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: var(--retailer-accent);
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__card {
+    min-width: 0;
+    padding: 24px;
+    background: {{ section.settings.card_color }};
+    border: 1px solid {{ section.settings.border_color }};
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgb(20 30 50 / 3%);
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 180ms ease;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__card:hover {
+    border-color: var(--retailer-accent);
+    box-shadow: 0 8px 24px rgb(20 30 50 / 7%);
+    transform: translateY(-3px);
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__name {
+    margin: 0 0 12px;
+    color: {{ section.settings.heading_color }};
+    font-size: 17px;
+    font-weight: 650;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__address {
+    margin: 0;
+    color: {{ section.settings.muted_color }};
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    color: var(--retailer-accent);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__phone:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__phone-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  #shopify-section-{{ section.id }} .retailer-directory__empty {
+    color: {{ section.settings.muted_color }};
+    font-size: 14px;
+  }
+
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .retailer-directory {
+      padding-right: 20px;
+      padding-left: 20px;
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__card {
+      padding: 20px;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    #shopify-section-{{ section.id }} .retailer-directory {
+      padding-right: 16px;
+      padding-left: 16px;
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__header {
+      margin-bottom: 32px;
+      text-align: {{ section.settings.mobile_heading_alignment }};
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__heading {
+      font-size: 29px;
+      letter-spacing: -0.5px;
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__description {
+      font-size: 14px;
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__city {
+      margin-top: 32px;
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__city-heading {
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__card {
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__name {
+      font-size: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .retailer-directory__card {
+      transition: none;
+    }
+
+    #shopify-section-{{ section.id }} .retailer-directory__card:hover {
+      transform: none;
+    }
+  }
+{% endstyle %}
+
+<section class="retailer-directory">
+  <div class="retailer-directory__container">
+
+    {% if section.settings.heading != blank or section.settings.description != blank %}
+      <div class="retailer-directory__header">
+        {% if section.settings.heading != blank %}
+          <h2 class="retailer-directory__heading">
+            {{ section.settings.heading | escape }}
+          </h2>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <div class="retailer-directory__description">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% assign has_cities = false %}
+
+    {% for block in section.blocks %}
+      {% if block.type == 'city' and block.settings.city_name != blank %}
+        {% assign has_cities = true %}
+
+        {% assign retailer_lines = block.settings.retailers | newline_to_br | split: '<br />' %}
+
+        <div
+          class="retailer-directory__city"
+          {{ block.shopify_attributes }}
+        >
+          <h3 class="retailer-directory__city-heading">
+            {{ block.settings.city_name | escape }}
+          </h3>
+
+          <div class="retailer-directory__grid">
+            {% assign rendered_retailers = 0 %}
+
+            {% for retailer_line in retailer_lines %}
+              {% assign retailer = retailer_line | strip %}
+
+              {% if retailer != blank %}
+                {% assign retailer_parts = retailer | split: '|' %}
+                {% assign shop_name = retailer_parts[0] | strip %}
+                {% assign address = retailer_parts[1] | strip %}
+                {% assign phone = retailer_parts[2] | strip %}
+
+                {% if shop_name != blank %}
+                  {% assign rendered_retailers = rendered_retailers | plus: 1 %}
+
+                  <article class="retailer-directory__card">
+                    <h4 class="retailer-directory__name">
+                      {{ shop_name | escape }}
+                    </h4>
+
+                    {% if address != blank %}
+                      <p class="retailer-directory__address">
+                        {{ address | escape }}
+                      </p>
+                    {% endif %}
+
+                    {% if phone != blank %}
+                      {% assign phone_link = phone
+                        | remove: ' '
+                        | remove: '-'
+                        | remove: '('
+                        | remove: ')'
+                        | remove: '.'
+                      %}
+
+                      <a
+                        class="retailer-directory__phone"
+                        href="tel:{{ phone_link | escape }}"
+                        aria-label="Call {{ shop_name | escape }} at {{ phone | escape }}"
+                      >
+                        <svg
+                          class="retailer-directory__phone-icon"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.7 2.8a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.35 1.84.58 2.8.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+
+                        {{ phone | escape }}
+                      </a>
+                    {% endif %}
+                  </article>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+
+            {% if rendered_retailers == 0 %}
+              <p class="retailer-directory__empty">
+                No retailers have been added to this city yet.
+              </p>
+            {% endif %}
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% unless has_cities %}
+      {% if request.design_mode %}
+        <p class="retailer-directory__empty">
+          Add a city block in the theme editor and enter your retailer details.
+        </p>
+      {% endif %}
+    {% endunless %}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Retailer directory",
+  "tag": "section",
+  "class": "section-retailer-directory",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Find a Retailer Near You"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Explore our authorized retailers by city and find the nearest location.</p>"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Content maximum width",
+      "min": 900,
+      "max": 1600,
+      "step": 100,
+      "unit": "px",
+      "default": 1200
+    },
+    {
+      "type": "select",
+      "id": "mobile_heading_alignment",
+      "label": "Mobile heading alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section background",
+      "default": "#F7F8FA"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "Card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading and retailer name",
+      "default": "#202124"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#202124"
+    },
+    {
+      "type": "color",
+      "id": "muted_color",
+      "label": "Address and description",
+      "default": "#69717D"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent and phone links",
+      "default": "#276749"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Card border",
+      "default": "#E6E9EE"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "city",
+      "name": "City",
+      "settings": [
+        {
+          "type": "text",
+          "id": "city_name",
+          "label": "City name",
+          "default": "Lahore"
+        },
+        {
+          "type": "textarea",
+          "id": "retailers",
+          "label": "Retailers",
+          "info": "Add one retailer per line using: Shop name | Address | Phone number",
+          "default": "Example Retailer | Main Boulevard, Lahore | 0300 1234567"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Retailer directory",
+      "blocks": [
+        {
+          "type": "city",
+          "settings": {
+            "city_name": "Lahore",
+            "retailers": "Example Retailer | Main Boulevard, Lahore | 0300 1234567\nSecond Retailer | Gulberg, Lahore | 0300 7654321"
+          }
+        },
+        {
+          "type": "city",
+          "settings": {
+            "city_name": "Karachi",
+            "retailers": "Example Retailer | Clifton, Karachi | 0300 1234567"
+          }
+        },
+        {
+          "type": "city",
+          "settings": {
+            "city_name": "Islamabad",
+            "retailers": "Example Retailer | Blue Area, Islamabad | 0300 1234567"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

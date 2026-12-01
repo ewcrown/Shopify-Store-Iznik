@@ -23,59 +23,32 @@
         "lookbook_xCJiQA": {
           "type": "lookbook",
           "settings": {
-            "image": "shopify://shop_images/Untitled-1_c062fc01-458d-4c7e-8fd2-bccbe65c6a34.webp",
+            "image": "shopify://shop_images/pre_fall_2026_viscose_catalogue.jpg",
             "button_text": "View Catalog",
-            "link": "shopify://pages/lookbook-detail-test"
+            "link": "shopify://pages/pre-fall"
           }
         },
         "lookbook_JhtXzb": {
           "type": "lookbook",
           "settings": {
-            "image": "shopify://shop_images/4_5456762c-bde5-4767-80d4-e37e79ab029c.webp",
+            "image": "shopify://shop_images/eid_lawn_vol_2_2026.jpg",
             "button_text": "View Catalog",
-            "link": ""
+            "link": "shopify://pages/eid-lawn-vol2"
           }
         },
         "lookbook_MN3QyQ": {
           "type": "lookbook",
           "settings": {
-            "image": "shopify://shop_images/5_4a34f4ee-9ddb-40e8-be10-ea5354b174a8.webp",
+            "image": "shopify://shop_images/eid_lawn_2026_catalogue.jpg",
             "button_text": "View Catalog",
-            "link": ""
-          }
-        },
-        "lookbook_aAwHL7": {
-          "type": "lookbook",
-          "settings": {
-            "image": "shopify://shop_images/400x500_5b677d96-c7ac-4c0f-a738-b8489a1e9ab9.webp",
-            "button_text": "View Catalog",
-            "link": ""
-          }
-        },
-        "lookbook_WPfLdg": {
-          "type": "lookbook",
-          "settings": {
-            "image": "shopify://shop_images/5_4a34f4ee-9ddb-40e8-be10-ea5354b174a8.webp",
-            "button_text": "View Catalog",
-            "link": ""
-          }
-        },
-        "lookbook_qmHQUJ": {
-          "type": "lookbook",
-          "settings": {
-            "image": "shopify://shop_images/4_5456762c-bde5-4767-80d4-e37e79ab029c.webp",
-            "button_text": "View Catalog",
-            "link": ""
+            "link": "shopify://pages/eid-lawn"
           }
         }
       },
       "block_order": [
         "lookbook_xCJiQA",
         "lookbook_JhtXzb",
-        "lookbook_MN3QyQ",
-        "lookbook_aAwHL7",
-        "lookbook_WPfLdg",
-        "lookbook_qmHQUJ"
+        "lookbook_MN3QyQ"
       ],
       "name": "Lookbook grid",
       "settings": {

@@ -946,7 +946,8 @@
           border-left: 1px solid rgba(var(--color-foreground), 0.1);
           padding-left: 15px;
           margin-left: 5px;
-          height: -webkit-fill-available;
+          height: auto;
+          align-self: stretch;
         }
 
         .view-as-btn {
@@ -1124,9 +1125,9 @@
   }
 
   .custom-facet-filters .sort-label-text {
-    font-size: 1.4rem;
-    color: rgb(var(--color-foreground));
-    font-weight: 400;
+    {% comment %} font-size: 1.4rem; {% endcomment %}
+    color: #121212d9;
+    {% comment %} font-weight: 400; {% endcomment %}
   }
 
   .custom-facet-filters .custom-select-trigger svg {

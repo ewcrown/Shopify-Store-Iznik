@@ -1,0 +1,249 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "st_hero_banner_hGFpec": {
+      "type": "st-hero-banner",
+      "blocks": {
+        "slide_Lgd6nz": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/last_banner_copy.jpg",
+            "mobile_image": "shopify://shop_images/mobule_size_last_banner_copy.jpg",
+            "eyebrow": "Autumn / Winter 2026",
+            "subtitle": "THE",
+            "heading": "Art of Ease",
+            "description": "<p>Unhurried silhouettes in handwoven khaddar and raw silk, drawn from the tiled domes of Iznik and cut for the city.</p>",
+            "button_text": "Explore the Edit",
+            "button_link": "shopify://collections/studio-iznik"
+          }
+        }
+      },
+      "block_order": [
+        "slide_Lgd6nz"
+      ],
+      "name": "Studio Hero Banner",
+      "settings": {
+        "overlay_color": "#3c0a1e",
+        "overlay_opacity": 35,
+        "autoplay": true,
+        "autoplay_speed": 5
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "studio-iznik",
+        "products_to_show": 3,
+        "title": "Texture, Unscripted",
+        "heading_size": "h2",
+        "description": "<p>THE LINEN EDIT</p>",
+        "show_description": false,
+        "show_description_view_all": true,
+        "description_view_all_link": "",
+        "description_style": "body",
+        "columns_desktop": 3,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": false,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "show_on_mobile": true,
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 100,
+        "padding_bottom": 36
+      }
+    },
+    "st_fabric_story_7KVT6w": {
+      "type": "st-fabric-story",
+      "blocks": {
+        "fabric_TXFcP3": {
+          "type": "fabric",
+          "settings": {
+            "tab_label": "Linen",
+            "image": "shopify://shop_images/LINAN_KHADDAR_720X640_copy.jpg",
+            "title": "Linen & Khaddar",
+            "description": "Slub-textured linen, washed until it falls soft against the body. It breathes through Lahore summers and layers into winter, creasing honestly the way good linen should.",
+            "stat_1_value": "160 gsm",
+            "stat_1_label": "Weight",
+            "stat_2_value": "Cold Wash",
+            "stat_2_label": "Care",
+            "stat_3_value": "6 Pieces",
+            "stat_3_label": "In edit",
+            "button_label": "Shop all",
+            "button_link": "shopify://collections/linen"
+          }
+        },
+        "fabric_kAfYbM": {
+          "type": "fabric",
+          "settings": {
+            "tab_label": "Khaddar",
+            "image": "shopify://shop_images/LINAN_KHADDAR_720X640_copy2_jpg.jpg",
+            "title": "Linen & Khaddar",
+            "description": "Fine-spun cotton that stays cool and crisp in the heat. Light on the skin, easy to wash, and softer with every wear.",
+            "stat_1_value": "120 gsm",
+            "stat_1_label": "Weight",
+            "stat_2_value": "Machine Wash",
+            "stat_2_label": "Care",
+            "stat_3_value": "6 Pieces",
+            "stat_3_label": "In edit",
+            "button_label": "Shop all",
+            "button_link": "shopify://collections/khaddar"
+          }
+        }
+      },
+      "block_order": [
+        "fabric_TXFcP3",
+        "fabric_kAfYbM"
+      ],
+      "name": " St Fabric Showcase",
+      "settings": {}
+    },
+    "image_with_text_NmkiUi": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_h6CxR7": {
+          "type": "heading",
+          "settings": {
+            "heading": "LINEN & KHADDAR",
+            "heading_size": "h1"
+          }
+        },
+        "text_Db9Ptz": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Slub-textured linen, washed until it falls soft against the body. It breathes through Lahore summers and layers into winter, creasing honestly the way good linen should.</p>",
+            "text_style": "body"
+          }
+        },
+        "button_yinhJK": {
+          "type": "button",
+          "settings": {
+            "button_label": "SHOP ALL",
+            "button_link": "shopify://collections/studio-iznik",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_h6CxR7",
+        "text_Db9Ptz",
+        "button_yinhJK"
+      ],
+      "disabled": true,
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "image": "shopify://shop_images/Photo_8.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "center",
+        "mobile_content_alignment": "center",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 100
+      }
+    },
+    "collection_grid_m7Yd7y": {
+      "type": "collection-grid",
+      "blocks": {
+        "grid_item_hmxxgd": {
+          "type": "grid_item",
+          "settings": {
+            "image": "shopify://shop_images/THE_JOURNEL_1ST.jpg",
+            "title": "The Studio Edit",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "grid_item_NrCpz8": {
+          "type": "grid_item",
+          "settings": {
+            "image": "shopify://shop_images/THE_JOURNEL_2ND.jpg",
+            "title": "The Iznik Archive",
+            "button_label": "",
+            "link": ""
+          }
+        },
+        "grid_item_A9YWNz": {
+          "type": "grid_item",
+          "settings": {
+            "image": "shopify://shop_images/THE_JOURNEL_3RD.jpg",
+            "title": "The Style Journal",
+            "button_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "grid_item_hmxxgd",
+        "grid_item_NrCpz8",
+        "grid_item_A9YWNz"
+      ],
+      "name": "Collection Grid",
+      "settings": {
+        "columns_desktop": 3,
+        "columns_mobile": "1",
+        "grid_gap": 0,
+        "use_container": true,
+        "content_position": "overlay",
+        "content_alignment": "left",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "17927585989a17d230": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_7c079d4_3axNVf": {
+          "type": "ai_gen_block_7c079d4",
+          "settings": {
+            "top_heading": "SHOP THE LOOK",
+            "image_one": "shopify://shop_images/shop_the_look_1_copy_9de123ae-3d58-4ed1-8ecd-3ee7df2febbf.jpg",
+            "link_one": "shopify://products/is-02-noir",
+            "image_two": "shopify://shop_images/shop_the_look_2nd_size_1_copy_2cabc0ed-709a-4315-89e3-a9e2732800af.jpg",
+            "link_two": "shopify://products/is-02-noir",
+            "bottom_heading": "STYLE YOUR WAY",
+            "description": "Personal style, individual perspective. Discover how Studio Iznik comes to life through different moods, silhouettes, and the people who wear it their own way.",
+            "desktop_width_percent": 100,
+            "section_padding": 100,
+            "mobile_padding": 35,
+            "background_color": "#ffffff",
+            "text_color": "#56162e"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_7c079d4_3axNVf"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "st_hero_banner_hGFpec",
+    "featured_collection",
+    "st_fabric_story_7KVT6w",
+    "image_with_text_NmkiUi",
+    "collection_grid_m7Yd7y",
+    "17927585989a17d230"
+  ]
+}

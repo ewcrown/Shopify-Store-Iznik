@@ -12,6 +12,42 @@
 {% endcomment %}
 
 {%- liquid
+  assign is_studio = false
+  if request.path contains 'studio' or collection.tags contains 'studio' or product.tags contains 'studio'
+    assign is_studio = true
+  endif
+
+  assign has_vimeo = false
+  assign vimeo_embed_url = ''
+
+  assign vimeo_raw = product.metafields.custom.vimeo_link.value | default: product.metafields.custom.vimeo_link
+  if vimeo_raw != blank
+    assign vimeo_url_str = vimeo_raw | strip
+    if vimeo_url_str contains 'player.vimeo.com/video/'
+      if vimeo_url_str contains '?'
+        assign vimeo_embed_url = vimeo_url_str | append: '&background=1&autoplay=1&loop=1&muted=1&controls=0&autopause=0&playsinline=1'
+      else
+        assign vimeo_embed_url = vimeo_url_str | append: '?background=1&autoplay=1&loop=1&muted=1&controls=0&autopause=0&playsinline=1'
+      endif
+      assign has_vimeo = true
+    elsif vimeo_url_str contains 'vimeo.com/'
+      assign vimeo_path = vimeo_url_str | split: 'vimeo.com/' | last | split: '?' | first
+      assign vimeo_id = vimeo_path | split: '/' | first | strip
+      assign vimeo_hash = ''
+      if vimeo_path contains '/'
+        assign vimeo_hash = vimeo_path | split: '/' | last | strip
+      endif
+      if vimeo_id != blank
+        if vimeo_hash != blank and vimeo_hash != vimeo_id
+          assign vimeo_embed_url = 'https://player.vimeo.com/video/' | append: vimeo_id | append: '?h=' | append: vimeo_hash | append: '&background=1&autoplay=1&loop=1&muted=1&controls=0&autopause=0&playsinline=1'
+        else
+          assign vimeo_embed_url = 'https://player.vimeo.com/video/' | append: vimeo_id | append: '?background=1&autoplay=1&loop=1&muted=1&controls=0&autopause=0&playsinline=1'
+        endif
+        assign has_vimeo = true
+      endif
+    endif
+  endif
+
   if section.settings.hide_variants and variant_images.size == product.media.size
     assign single_media_visible = true
   endif
@@ -21,6 +57,9 @@
   endif
 
   assign media_count = product.media.size
+  if has_vimeo
+    assign media_count = media_count | plus: 1
+  endif
   if section.settings.hide_variants and media_count > 1 and variant_images.size > 0
     assign media_count = media_count | minus: variant_images.size | plus: 1
   endif
@@ -61,14 +100,52 @@
       class="product__media-list contains-media grid grid--peek list-unstyled slider slider--mobile"
       role="list"
     >
+      {%- comment -%}
+        Studio products: Vimeo video is the FIRST slide (is-active).
+        Non-studio products: Vimeo video is the LAST slide (not active).
+      {%- endcomment -%}
+
+      {%- if has_vimeo and is_studio -%}
+        {%- assign vimeo_aspect_ratio = product.featured_media.preview_image.aspect_ratio | default: product.featured_media.aspect_ratio | default: 0.666667 -%}
+        {%- assign vimeo_padding_top = 1 | divided_by: vimeo_aspect_ratio | times: 100 -%}
+        <li
+          id="Slide-{{ section.id }}-vimeo"
+          class="product__media-item grid__item slider__slide is-active product__media-item--full{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          data-media-id="{{ section.id }}-vimeo"
+        >
+          <div
+            class="product-media-container global-media-settings gradient studio-gallery__media-container"
+            style="--ratio: {{ vimeo_aspect_ratio }}; --preview-ratio: {{ vimeo_aspect_ratio }};"
+          >
+            <div
+              class="product__media media media--transparent studio-gallery__video-wrapper"
+              style="padding-top: {{ vimeo_padding_top }}% !important; height: 0 !important; aspect-ratio: {{ vimeo_aspect_ratio }} !important;"
+            >
+              <iframe
+                src="{{ vimeo_embed_url }}"
+                class="studio-gallery__video"
+                frameborder="0"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+                loading="lazy"
+                title="{{ product.title | escape }}"
+              ></iframe>
+            </div>
+          </div>
+        </li>
+      {%- endif -%}
+
       {%- if product.selected_or_first_available_variant.featured_media != null -%}
         {%- assign featured_media = product.selected_or_first_available_variant.featured_media -%}
         <li
           id="Slide-{{ section.id }}-{{ featured_media.id }}"
-          class="product__media-item grid__item slider__slide is-active{% if single_media_visible %} product__media-item--single{% endif %}{% if featured_media.media_type != 'image' %} product__media-item--full{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          class="product__media-item grid__item slider__slide{% if has_vimeo and is_studio == false %} is-active{% elsif has_vimeo == false %} is-active{% endif %}{% if single_media_visible %} product__media-item--single{% endif %}{% if featured_media.media_type != 'image' %} product__media-item--full{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
           data-media-id="{{ section.id }}-{{ featured_media.id }}"
         >
           {%- assign media_position = 1 -%}
+          {%- if has_vimeo and is_studio -%}
+            {%- assign media_position = 2 -%}
+          {%- endif -%}
           {% render 'product-thumbnail',
             media: featured_media,
             media_count: media_count,
@@ -85,6 +162,7 @@
           %}
         </li>
       {%- endif -%}
+
       {%- for media in product.media -%}
         {% if media_position >= limit
           or media_position >= 1
@@ -124,6 +202,36 @@
           </li>
         {%- endunless -%}
       {%- endfor -%}
+
+      {%- if has_vimeo and is_studio == false -%}
+        {%- assign vimeo_aspect_ratio = product.featured_media.preview_image.aspect_ratio | default: product.featured_media.aspect_ratio | default: 0.666667 -%}
+        {%- assign vimeo_padding_top = 1 | divided_by: vimeo_aspect_ratio | times: 100 -%}
+        <li
+          id="Slide-{{ section.id }}-vimeo"
+          class="product__media-item grid__item slider__slide product__media-item--full{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          data-media-id="{{ section.id }}-vimeo"
+        >
+          <div
+            class="product-media-container global-media-settings gradient"
+            style="--ratio: {{ vimeo_aspect_ratio }}; --preview-ratio: {{ vimeo_aspect_ratio }}; width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important;"
+          >
+            <div
+              class="product__media media media--transparent"
+              style="padding-top: {{ vimeo_padding_top }}% !important; height: 0 !important; overflow: hidden !important;"
+            >
+              <iframe
+                src="{{ vimeo_embed_url }}"
+                class="product-vimeo__video"
+                frameborder="0"
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowfullscreen
+                loading="lazy"
+                title="{{ product.title | escape }}"
+              ></iframe>
+            </div>
+          </div>
+        </li>
+      {%- endif -%}
     </ul>
     {% comment %} <div class="slider-buttons quick-add-hidden{% if hide_mobile_slider %} small-hide{% endif %}">
       <button
@@ -228,6 +336,42 @@
           calc((100vw - 8rem) / 3)
         {%- endcapture -%}
 
+        {%- comment -%} Studio: Vimeo thumbnail FIRST {%- endcomment -%}
+        {%- if has_vimeo and is_studio -%}
+          <li
+            id="Slide-Thumbnails-{{ section.id }}-vimeo"
+            class="thumbnail-list__item slider__slide"
+            data-target="{{ section.id }}-vimeo"
+            data-media-position="1"
+          >
+            {%- capture thumbnail_id -%}Thumbnail-{{ section.id }}-vimeo{%- endcapture -%}
+            <button
+              class="thumbnail global-media-settings global-media-settings--no-shadow"
+              aria-label="Load video: 1"
+              aria-current="true"
+              aria-controls="GalleryViewer-{{ section.id }}"
+              aria-describedby="{{ thumbnail_id }}"
+            >
+              <span class="thumbnail__badge" aria-hidden="true">
+                <span class="svg-wrapper">
+                  {{- 'icon-play.svg' | inline_asset_content -}}
+                </span>
+              </span>
+              {{
+                product.featured_media.preview_image
+                | image_url: width: 416
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: sizes,
+                  widths: '54, 74, 104, 162, 208, 324, 416',
+                  id: thumbnail_id,
+                  alt: product.title
+                | escape
+              }}
+            </button>
+          </li>
+        {%- endif -%}
+
         {%- if featured_media != null -%}
           {%- liquid
             capture media_index
@@ -240,6 +384,9 @@
               endif
             endcapture
             assign media_index = media_index | plus: 1
+            if has_vimeo and is_studio
+              assign media_index = media_index | plus: 1
+            endif
           -%}
           <li
             id="Slide-Thumbnails-{{ section.id }}-0"
@@ -247,13 +394,11 @@
             data-target="{{ section.id }}-{{ featured_media.id }}"
             data-media-position="{{ media_index }}"
           >
-            {%- capture thumbnail_id -%}
-              Thumbnail-{{ section.id }}-0
-            {%- endcapture -%}
+            {%- capture thumbnail_id -%}Thumbnail-{{ section.id }}-0{%- endcapture -%}
             <button
               class="thumbnail global-media-settings global-media-settings--no-shadow"
               aria-label="{%- if featured_media.media_type == 'image' -%}{{ 'products.product.media.load_image' | t: index: media_index }}{%- elsif featured_media.media_type == 'model' -%}{{ 'products.product.media.load_model' | t: index: media_index }}{%- elsif featured_media.media_type == 'video' or featured_media.media_type == 'external_video' -%}{{ 'products.product.media.load_video' | t: index: media_index }}{%- endif -%}"
-              aria-current="true"
+              {% if has_vimeo == false or is_studio == false %}aria-current="true"{% endif %}
               aria-controls="GalleryViewer-{{ section.id }}"
               aria-describedby="{{ thumbnail_id }}"
             >
@@ -271,6 +416,7 @@
             </button>
           </li>
         {%- endif -%}
+
         {%- for media in product.media -%}
           {%- unless media.id == product.selected_or_first_available_variant.featured_media.id -%}
             {%- liquid
@@ -284,6 +430,9 @@
                 endif
               endcapture
               assign media_index = media_index | plus: 1
+              if has_vimeo and is_studio
+                assign media_index = media_index | plus: 1
+              endif
             -%}
             <li
               id="Slide-Thumbnails-{{ section.id }}-{{ forloop.index }}"
@@ -304,9 +453,7 @@
                   </span>
                 </span>
               {%- endif -%}
-              {%- capture thumbnail_id -%}
-                Thumbnail-{{ section.id }}-{{ forloop.index }}
-              {%- endcapture -%}
+              {%- capture thumbnail_id -%}Thumbnail-{{ section.id }}-{{ forloop.index }}{%- endcapture -%}
               <button
                 class="thumbnail global-media-settings global-media-settings--no-shadow"
                 aria-label="{%- if media.media_type == 'image' -%}{{ 'products.product.media.load_image' | t: index: media_index }}{%- elsif media.media_type == 'model' -%}{{ 'products.product.media.load_model' | t: index: media_index }}{%- elsif media.media_type == 'video' or media.media_type == 'external_video' -%}{{ 'products.product.media.load_video' | t: index: media_index }}{%- endif -%}"
@@ -314,7 +461,7 @@
                   or product.selected_or_first_available_variant.featured_media == null
                   and forloop.index == 1
                 %}
-                  aria-current="true"
+                  {% unless has_vimeo and is_studio %}aria-current="true"{% endunless %}
                 {% endif %}
                 aria-controls="GalleryViewer-{{ section.id }}"
                 aria-describedby="{{ thumbnail_id }}"
@@ -334,6 +481,42 @@
             </li>
           {%- endunless -%}
         {%- endfor -%}
+
+        {%- comment -%} Non-studio: Vimeo thumbnail LAST {%- endcomment -%}
+        {%- if has_vimeo and is_studio == false -%}
+          {%- assign vimeo_thumb_position = media_count -%}
+          <li
+            id="Slide-Thumbnails-{{ section.id }}-vimeo"
+            class="thumbnail-list__item slider__slide"
+            data-target="{{ section.id }}-vimeo"
+            data-media-position="{{ vimeo_thumb_position }}"
+          >
+            {%- capture thumbnail_id -%}Thumbnail-{{ section.id }}-vimeo{%- endcapture -%}
+            <button
+              class="thumbnail global-media-settings global-media-settings--no-shadow"
+              aria-label="Load video: {{ vimeo_thumb_position }}"
+              aria-controls="GalleryViewer-{{ section.id }}"
+              aria-describedby="{{ thumbnail_id }}"
+            >
+              <span class="thumbnail__badge" aria-hidden="true">
+                <span class="svg-wrapper">
+                  {{- 'icon-play.svg' | inline_asset_content -}}
+                </span>
+              </span>
+              {{
+                product.featured_media.preview_image
+                | image_url: width: 416
+                | image_tag:
+                  loading: 'lazy',
+                  sizes: sizes,
+                  widths: '54, 74, 104, 162, 208, 324, 416',
+                  id: thumbnail_id,
+                  alt: product.title
+                | escape
+              }}
+            </button>
+          </li>
+        {%- endif -%}
       </ul>
       <button
         type="button"

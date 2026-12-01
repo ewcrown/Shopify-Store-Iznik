@@ -16,6 +16,7 @@
       "blocks": {
         "announcement_LQApRe": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "Hassle-free returns 30-day postage-paid returns",
             "link": ""
@@ -24,7 +25,7 @@
         "announcement_cy8r6N": {
           "type": "announcement",
           "settings": {
-            "text": "For inquiries, call or WhatsApp us at 0306-0412412",
+            "text": "FOR INQUIRIES CALL OR WHATSAPP US AT 0306-0412412",
             "link": "tel:03060412412"
           }
         },
@@ -37,6 +38,7 @@
         },
         "announcement-bar-0": {
           "type": "announcement",
+          "disabled": true,
           "settings": {
             "text": "Any sale item purchased cannot be exchanged or returned",
             "link": ""
@@ -50,7 +52,7 @@
         "announcement-bar-0"
       ],
       "settings": {
-        "auto_rotate": false,
+        "auto_rotate": true,
         "change_slides_speed": 5,
         "color_scheme": "scheme-4",
         "show_line_separator": true,
@@ -63,10 +65,10 @@
       "type": "header",
       "settings": {
         "logo_position": "top-center",
-        "mobile_logo_position": "center",
-        "menu": "main-menu",
+        "mobile_logo_position": "left",
+        "menu": "stuio-launch",
         "menu_type_desktop": "drawer",
-        "sticky_header_type": "reduce-logo-size",
+        "sticky_header_type": "always",
         "enable_transparent_home": true,
         "show_line_separator": false,
         "color_scheme": "scheme-1",

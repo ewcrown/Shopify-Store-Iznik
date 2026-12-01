@@ -40,7 +40,7 @@
   }
 </style>
 
-<nav class="breadcrumb-nav page-width" role="navigation" aria-label="breadcrumbs">
+<nav class="breadcrumb-nav{% unless in_product_info %} page-width{% endunless %}{% if in_product_info or product.tags contains 'studio' %} breadcrumb-nav--studio{% endif %}" role="navigation" aria-label="breadcrumbs">
   <ol class="breadcrumb-list">
     <li class="breadcrumb-item"><a href="{{ routes.root_url }}" title="Home">Home</a></li>
 
@@ -65,6 +65,10 @@
               {%- endif -%}
             {%- endunless -%}
           {%- endfor -%}
+        {%- endif -%}
+
+        {%- if bc_col == nil and product.tags contains 'studio' -%}
+          {%- assign bc_col = collections['studio-iznik'] -%}
         {%- endif -%}
 
         <li class="breadcrumb-separator" aria-hidden="true"{% if bc_col == blank %} hidden{% endif %}>/</li>

@@ -22,6 +22,22 @@
         "info": "This logo will show when the header background turns white on scroll."
       },
       {
+        "type": "header",
+        "content": "Iznik Studio Logo"
+      },
+      {
+        "type": "image_picker",
+        "id": "studio_logo",
+        "label": "Studio Logo",
+        "info": "Logo displayed for Iznik Studio pages, collections, and products."
+      },
+      {
+        "type": "image_picker",
+        "id": "studio_sticky_logo",
+        "label": "Studio Sticky Header Logo",
+        "info": "This logo will show for Studio when the header background turns white on scroll."
+      },
+      {
         "type": "range",
         "id": "logo_width",
         "min": 50,

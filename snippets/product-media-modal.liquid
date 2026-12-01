@@ -26,6 +26,18 @@
       {{ 'icon-close.svg' | inline_asset_content }}
     </button>
 
+    <div class="product-media-modal__controls" aria-label="Product image controls">
+      <button type="button" class="product-media-modal__control" data-modal-previous aria-label="Previous image">
+        <span class="svg-wrapper">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+      </button>
+      <button type="button" class="product-media-modal__control" data-modal-close aria-label="Close image viewer">
+        <span class="svg-wrapper">{{ 'icon-close.svg' | inline_asset_content }}</span>
+      </button>
+      <button type="button" class="product-media-modal__control" data-modal-next aria-label="Next image">
+        <span class="svg-wrapper">{{ 'icon-caret.svg' | inline_asset_content }}</span>
+      </button>
+    </div>
+
     <div
       class="product-media-modal__content color-{{ section.settings.color_scheme }} gradient"
       role="document"

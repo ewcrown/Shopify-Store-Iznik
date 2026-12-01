@@ -1,0 +1,221 @@
+<section class="si-fabric" id="si-fabric-{{ section.id }}">
+  <div class="si-fabric__media">
+    {%- for block in section.blocks -%}
+      <div class="si-fabric__image{% if forloop.first %} is-active{% endif %}" data-image="{{ block.id }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 750px) 50vw, 100vw', alt: block.settings.title }}
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'si-fabric__placeholder' }}
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="si-fabric__content">
+    <div class="si-fabric__tabs" role="tablist" aria-label="Fabrics">
+      {%- for block in section.blocks -%}
+        <button type="button" role="tab" class="si-fabric__tab{% if forloop.first %} is-active{% endif %}"
+          id="tab-{{ block.id }}" aria-controls="panel-{{ block.id }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+          data-target="{{ block.id }}">{{ block.settings.tab_label }}</button>
+      {%- endfor -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      <div class="si-fabric__panel" role="tabpanel" id="panel-{{ block.id }}" aria-labelledby="tab-{{ block.id }}" data-panel="{{ block.id }}" {% unless forloop.first %}hidden{% endunless %}>
+        <h2 class="si-fabric__title">{{ block.settings.title }}</h2>
+        <p class="si-fabric__desc">{{ block.settings.description }}</p>
+
+        <ul class="si-fabric__stats">
+          {%- if block.settings.stat_1_value != blank -%}
+            <li><strong>{{ block.settings.stat_1_value }}</strong><span>{{ block.settings.stat_1_label }}</span></li>
+          {%- endif -%}
+          {%- if block.settings.stat_2_value != blank -%}
+            <li><strong>{{ block.settings.stat_2_value }}</strong><span>{{ block.settings.stat_2_label }}</span></li>
+          {%- endif -%}
+          {%- if block.settings.stat_3_value != blank -%}
+            <li><strong>{{ block.settings.stat_3_value }}</strong><span>{{ block.settings.stat_3_label }}</span></li>
+          {%- endif -%}
+        </ul>
+
+        {%- if block.settings.button_label != blank -%}
+          <a href="{{ block.settings.button_link | default: routes.all_products_collection_url }}" class="si-fabric__btn">{{ block.settings.button_label }}</a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+<style>
+  #si-fabric-{{ section.id }} { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; background: #fff; font-weight: 300; color: #56162E; padding-left:5px; margin-bottom:80px; }
+  #si-fabric-{{ section.id }} * { box-sizing: border-box; }
+
+  /* Image side */
+  #si-fabric-{{ section.id }} .si-fabric__media { position: relative; overflow: hidden; background: #F3EEF0; }
+  #si-fabric-{{ section.id }} .si-fabric__image { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+  #si-fabric-{{ section.id }} .si-fabric__image.is-active { opacity: 1; }
+  #si-fabric-{{ section.id }} .si-fabric__image img,
+  #si-fabric-{{ section.id }} .si-fabric__placeholder { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Content side */
+  #si-fabric-{{ section.id }} .si-fabric__content { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 40px; text-align: center; }
+
+  /* Tabs */
+  #si-fabric-{{ section.id }} .si-fabric__tabs { display: flex; gap: 6px; margin-bottom: 30px; flex-wrap: wrap; justify-content: center; }
+  #si-fabric-{{ section.id }} .si-fabric__tab {
+    border: 1px solid #D5CDD1; background: transparent; color: #56162E; cursor: pointer;
+    padding: 9px 18px; border-radius: 999px;
+    font: inherit; font-size: 11px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase;
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  #si-fabric-{{ section.id }} .si-fabric__tab:hover { border-color: #56162E; }
+  #si-fabric-{{ section.id }} .si-fabric__tab.is-active { background: #56162E; border-color: #56162E; color: #fff; }
+  #si-fabric-{{ section.id }} .si-fabric__tab:focus-visible { outline: 2px solid #56162E; outline-offset: 3px; }
+
+  /* Panel */
+  #si-fabric-{{ section.id }} .si-fabric__panel { max-width: 440px; width: 100%; }
+  #si-fabric-{{ section.id }} .si-fabric__panel:not([hidden]) { animation: siFabricIn .45s ease both; }
+  @keyframes siFabricIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  #si-fabric-{{ section.id }} .si-fabric__title {     font-family: "Marcellus", serif; margin: 0 0 21px; font-weight: 400; font-size: 30px; line-height: 1.2; letter-spacing: 0.3em; text-transform: uppercase; color: #56162E; }
+  #si-fabric-{{ section.id }} .si-fabric__desc {color: #56162E;
+text-align: center;
+font-family: Jost;
+font-size: 14px;
+font-style: normal;
+font-weight: 300;
+line-height: 28.8px; 
+    margin: 0 0 31px 0; }
+
+  /* Stats */
+  #si-fabric-{{ section.id }} .si-fabric__stats { list-style: none; margin: 0 0 34px; padding: 0; display: flex; justify-content: center; gap: 34px; }
+  #si-fabric-{{ section.id }} .si-fabric__stats li { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  #si-fabric-{{ section.id }} .si-fabric__stats strong { font-weight: 400; font-size: 19px; letter-spacing: 0.04em; }
+  #si-fabric-{{ section.id }} .si-fabric__stats span { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; }
+  .si-fabric__stats strong{
+    font-family: "Marcellus", serif;}
+
+  /* Button */
+  #si-fabric-{{ section.id }} .si-fabric__btn {
+
+        display: inline-block;
+    padding: 5px 26px;
+    border: 1px solid #56162E;
+    color: #56162E;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background .25s, color .25s;
+    font-family: Jost;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 19.2px;
+    letter-spacing: 3.1px;
+  }
+  #si-fabric-{{ section.id }} .si-fabric__btn:hover,
+  #si-fabric-{{ section.id }} .si-fabric__btn:focus-visible { background: #56162E; color: #fff; }
+
+  @media (max-width: 749px) {
+    #si-fabric-{{ section.id }} { grid-template-columns: 1fr; min-height: 0; margin-bottom:30px; }
+    #si-fabric-{{ section.id }} .si-fabric__media { aspect-ratio: 4 / 5; }
+    #si-fabric-{{ section.id }} .si-fabric__content { padding: 40px 20px 48px; }
+    #si-fabric-{{ section.id }} .si-fabric__title { font-size: 22px; letter-spacing: 0.22em; }
+    #si-fabric-{{ section.id }} .si-fabric__stats { gap: 22px; }
+    
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #si-fabric-{{ section.id }} .si-fabric__panel:not([hidden]) { animation: none; }
+    #si-fabric-{{ section.id }} .si-fabric__image { transition: none; }
+  }
+</style>
+
+<script>
+  (function () {
+    var root = document.getElementById('si-fabric-{{ section.id }}');
+    if (!root) return;
+    var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+    var panels = [].slice.call(root.querySelectorAll('[data-panel]'));
+    var images = [].slice.call(root.querySelectorAll('[data-image]'));
+
+    function activate(id, focus) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-target') === id;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        if (on && focus) t.focus();
+      });
+      panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== id; });
+      images.forEach(function (i) { i.classList.toggle('is-active', i.getAttribute('data-image') === id); });
+    }
+
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { activate(tab.getAttribute('data-target')); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+        if (next) { e.preventDefault(); activate(next.getAttribute('data-target'), true); }
+      });
+    });
+
+    /* Theme editor: open the matching tab when a block is selected */
+    document.addEventListener('shopify:block:select', function (e) {
+      if (root.contains(e.target)) {
+        var id = e.target.getAttribute('data-image');
+        if (id) activate(id);
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "St Fabric Showcase",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "fabric",
+      "name": "Fabric",
+      "settings": [
+        { "type": "text", "id": "tab_label", "label": "Tab label", "default": "Linen" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Linen & Khaddar" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Slub-textured linen, washed until it falls soft against the body. It breathes through Lahore summers and layers into winter, creasing honestly the way good linen should." },
+
+        { "type": "header", "content": "Stats" },
+        { "type": "text", "id": "stat_1_value", "label": "Stat 1 value", "default": "160 gsm" },
+        { "type": "text", "id": "stat_1_label", "label": "Stat 1 label", "default": "Weight" },
+        { "type": "text", "id": "stat_2_value", "label": "Stat 2 value", "default": "Cold wash" },
+        { "type": "text", "id": "stat_2_label", "label": "Stat 2 label", "default": "Care" },
+        { "type": "text", "id": "stat_3_value", "label": "Stat 3 value", "default": "14 pieces" },
+        { "type": "text", "id": "stat_3_label", "label": "Stat 3 label", "default": "In edit" },
+
+        { "type": "header", "content": "Button" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop all" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": " St Fabric Showcase",
+      "blocks": [
+        { "type": "fabric" },
+        {
+          "type": "fabric",
+          "settings": {
+            "tab_label": "Cotton",
+            "title": "Cotton & Lawn",
+            "description": "Fine-spun cotton that stays cool and crisp in the heat. Light on the skin, easy to wash, and softer with every wear.",
+            "stat_1_value": "120 gsm",
+            "stat_2_value": "Machine wash",
+            "stat_3_value": "22 pieces"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

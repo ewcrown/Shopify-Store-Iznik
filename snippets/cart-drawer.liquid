@@ -42,9 +42,9 @@
                   {{- 'icon-close.svg' | inline_asset_content -}}
                 </span>
               </button>
-              <a href="{{ routes.all_products_collection_url }}" class="button">
-                {{ 'general.continue_shopping' | t }}
-              </a>
+           <a href="/collections/unstitched" class="button">
+  {{ 'general.continue_shopping' | t }}
+</a>
 
               {%- if shop.customer_accounts_enabled and customer == null -%}
                 <p class="cart__login-title h3">{{ 'sections.cart.login.title' | t }}</p>
@@ -120,7 +120,35 @@
                   {% endcomment %}
 
                   <tbody role="rowgroup">
+                    {%- assign addon_handles = 'full-sleeves-lining-1200,lining-5-yard-4000-copy,lining-5-yard,lining-7-yard,lining-6-yard,lining-2-5-yard' | split: ',' -%}
+
                     {%- for item in cart.items -%}
+                      {%- liquid
+                        assign is_addon_item = false
+
+                        if item.product.tags contains 'exclude-recommendations'
+                          assign is_addon_item = true
+                        endif
+
+                        if addon_handles contains item.product.handle
+                          assign is_addon_item = true
+                        endif
+
+                        if item.product.title contains 'Additional Trouser'
+                          assign is_addon_item = true
+                        endif
+
+                        for prop in item.properties
+                          if prop.first == '_is_addon' and prop.last == 'true'
+                            assign is_addon_item = true
+                          endif
+                        endfor
+                      -%}
+
+                      {%- if is_addon_item -%}
+                        {%- continue -%}
+                      {%- endif -%}
+
                       <tr
                         id="CartDrawer-Item-{{ item.index | plus: 1 }}"
                         class="cart-item{% if item.parent_relationship.parent != null %} cart-item__nested-line{% endif %}"
@@ -157,30 +185,32 @@
                             {{- item.product.title | escape -}}
                           </a>
 
-                          {%- if item.original_price != item.final_price -%}
+                          {%- if item.original_line_price != item.final_line_price -%}
                             <div class="cart-item__discounted-prices">
                               <span class="visually-hidden">
                                 {{ 'products.product.price.regular_price' | t }}
                               </span>
                               <s class="cart-item__old-price product-option">
-                                {{- item.original_price | money -}}
+                                {{- item.original_line_price | money -}}
                               </s>
                               <span class="visually-hidden">
                                 {{ 'products.product.price.sale_price' | t }}
                               </span>
                               <strong class="cart-item__final-price product-option">
-                                {{ item.final_price | money }}
+                                {{ item.final_line_price | money }}
                               </strong>
                             </div>
                           {%- else -%}
                             <div class="product-option">
-                              {{ item.original_price | money }}
+                              {{ item.original_line_price | money }}
                             </div>
                           {%- endif -%}
 
                           {%- liquid
                             assign cart_item_type = ''
                             assign cart_item_size = ''
+                            assign item_group_id = ''
+                            assign item_is_addon = false
 
                             for option in item.options_with_values
                               assign option_name = option.name | downcase
@@ -204,6 +234,10 @@
                                 assign cart_item_type = property.last
                               elsif property_name == 'size'
                                 assign cart_item_size = property.last
+                              elsif property.first == '_group_id'
+                                assign item_group_id = property.last
+                              elsif property.first == '_is_addon'
+                                assign item_is_addon = true
                               endif
                             endfor
                           -%}
@@ -418,6 +452,8 @@
                               <cart-remove-button
                                 id="CartDrawer-Remove-{{ item.index | plus: 1 }}"
                                 data-index="{{ item.index | plus: 1 }}"
+                                {% if item_group_id != blank %}data-group-id="{{ item_group_id }}"{% endif %}
+                                {% if item_is_addon %}data-is-addon="true"{% endif %}
                               >
                                 <button
                                   type="button"
@@ -548,29 +584,14 @@
       </cart-drawer-items>
       <div class="drawer__footer">
         {%- if settings.show_cart_note -%}
-          <details id="Details-CartDrawer">
-            <summary>
-              <span class="summary__title">
-                {{ 'sections.cart.note' | t }}
-                {{- 'icon-caret.svg' | inline_asset_content -}}
-              </span>
-            </summary>
-            <cart-note class="cart__note field">
-              <label class="visually-hidden" for="CartDrawer-Note">{{ 'sections.cart.note' | t }}</label>
-              <textarea
-                id="CartDrawer-Note"
-                class="text-area text-area--resize-vertical field__input"
-                name="note"
-                placeholder="{{ 'sections.cart.note' | t }}"
-              >{{ cart.note }}</textarea>
-            </cart-note>
-          </details>
+          <button type="button" class="cart-note-launcher" data-order-note-open>Add order note</button>
         {%- endif -%}
 
         <!-- Start blocks -->
         <!-- Subtotals -->
 
-        <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
+        <p class="taxes-description">Taxes and shipping at checkout</p>
+        {% comment %} <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
           <div>
             {%- if cart.cart_level_discount_applications.size > 0 -%}
               <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
@@ -586,12 +607,12 @@
           </div>
 
           <div class="totals" role="status">
-            {% comment %} <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2> {% endcomment %}
+            <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
             <p class="totals__total">SUBTOTAL</p>
             <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
           </div>
 
-          {% comment %}
+         
             <small class="tax-note caption-large rte">
               {%- if cart.duties_included and cart.taxes_included -%}
                 {%- if shop.shipping_policy.body == blank -%}
@@ -631,8 +652,8 @@
                 {%- endif -%}
               {%- endif -%}
             </small>
-          {% endcomment %}
-        </div>
+ 
+        </div> {% endcomment %}
 
         <!-- CTAs -->
 
@@ -653,7 +674,7 @@
           </div>
         {% endcomment %}
         <div class="cart__ctas" {{ block.shopify_attributes }}>
-          <a href="{{ routes.cart_url }}" class="cart__view-bag-button button button--secondary"> Cart </a>
+          {% comment %} <a href="{{ routes.cart_url }}" class="cart__view-bag-button button button--secondary"> Cart </a> {% endcomment %}
 
           <button
             type="submit"
@@ -665,10 +686,29 @@
               disabled
             {% endif %}
           >
-            {{ 'sections.cart.checkout' | t }}
+            CHECKOUT <span class="checkout-divider" aria-hidden="true"></span> {{ cart.total_price | money_with_currency }}
           </button>
         </div>
       </div>
+
+      {%- if settings.show_cart_note -%}
+        <div class="order-note-drawer" data-order-note-drawer aria-hidden="true">
+          <button type="button" class="order-note-drawer__backdrop" data-order-note-close aria-label="Close order note"></button>
+          <div class="order-note-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="CartDrawer-OrderNoteTitle">
+            <h2 id="CartDrawer-OrderNoteTitle" class="order-note-drawer__title">Order note</h2>
+            <cart-note class="order-note-drawer__note cart__note field">
+              <label class="visually-hidden" for="CartDrawer-Note">{{ 'sections.cart.note' | t }}</label>
+              <textarea
+                id="CartDrawer-Note"
+                class="text-area text-area--resize-vertical field__input"
+                name="note"
+                placeholder="How can we help you?"
+              >{{ cart.note }}</textarea>
+              <button type="button" class="order-note-drawer__save" data-order-note-save>Save note</button>
+            </cart-note>
+          </div>
+        </div>
+      {%- endif -%}
     </div>
   </div>
 </cart-drawer>
@@ -678,25 +718,79 @@
   display: flex;
   gap: 6px;
 }
-
+.taxes-description {
+        margin: 0;
+    padding-bottom: 10px;
+}
 .cart__view-bag-button,
 .cart__checkout-button {
   flex: 1;
   text-align: center;
 }
-
 .cart__view-bag-button {
   background: #f3f3f3;
   color: #000;
   text-decoration: none;
   height: 100%;
 }
-
 .cart__checkout-button {
   background: #111;
   color: #fff;
+  font-size: 14px;
+}
+.checkout-divider {
+  display: inline-block;
+  width: 0.32em;
+  height: 0.32em;
+  margin: 0 0.7em;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
 }
 .cart-item__add-on-selection {
   font-size: 12px;
 }
 </style>
+
+<script>
+  (function () {
+    function setOrderNoteDrawer(open) {
+      var drawer = document.querySelector('[data-order-note-drawer]');
+      if (!drawer) return;
+
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+    }
+
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('[data-order-note-open]')) {
+        event.preventDefault();
+        setOrderNoteDrawer(true);
+        return;
+      }
+
+      if (event.target.closest('[data-order-note-close]')) {
+        event.preventDefault();
+        setOrderNoteDrawer(false);
+        return;
+      }
+
+      var saveButton = event.target.closest('[data-order-note-save]');
+      if (!saveButton) return;
+
+      var note = saveButton.closest('cart-note')?.querySelector('textarea');
+      if (note) {
+        fetch(routes.cart_update_url, {
+          ...fetchConfig(),
+          body: JSON.stringify({ note: note.value }),
+        });
+      }
+      setOrderNoteDrawer(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') setOrderNoteDrawer(false);
+    });
+  })();
+</script>
+

@@ -34,6 +34,13 @@ if (!customElements.get('product-form')) {
         const formData = new FormData(this.form);
         const addOnVariantIds = formData.getAll('iznik_add_on_id');
         formData.delete('iznik_add_on_id');
+
+        // Generate a shared group ID (timestamp) to link main product with add-ons
+        const groupId = addOnVariantIds.length > 0 ? Date.now().toString() : '';
+        if (groupId) {
+          formData.append('properties[_group_id]', groupId);
+        }
+
         if (this.cart) {
           formData.append(
             'sections',
@@ -47,15 +54,20 @@ if (!customElements.get('product-form')) {
         let addOnRequest = Promise.resolve();
 
         if (addOnVariantIds.length > 0) {
-          const addOnFormData = new FormData();
-          addOnVariantIds.forEach((variantId, index) => {
-            addOnFormData.append(`items[${index}][id]`, variantId);
-          });
+          const quantity = parseInt(formData.get('quantity')) || 1;
+          // Shopify multi-item add requires JSON body — FormData bracket notation is not supported
+          const addOnItems = addOnVariantIds.map((variantId) => ({
+            id: parseInt(variantId),
+            quantity: quantity,
+            properties: {
+              _group_id: groupId,
+              _is_addon: 'true',
+            },
+          }));
 
           const addOnConfig = fetchConfig('javascript');
           addOnConfig.headers['X-Requested-With'] = 'XMLHttpRequest';
-          delete addOnConfig.headers['Content-Type'];
-          addOnConfig.body = addOnFormData;
+          addOnConfig.body = JSON.stringify({ items: addOnItems });
 
           addOnRequest = fetch(`${routes.cart_add_url}`, addOnConfig)
             .then((response) => response.json())
@@ -86,7 +98,16 @@ if (!customElements.get('product-form')) {
               soldOutMessage.classList.remove('hidden');
               this.error = true;
               return;
-            } else if (!this.cart) {
+            }
+
+            // Buy it now: products are now in cart — redirect straight to checkout
+            if (this.form.dataset.buyNow === 'true') {
+              delete this.form.dataset.buyNow;
+              window.location.href = '/checkout';
+              return;
+            }
+
+            if (!this.cart) {
               window.location = window.routes.cart_url;
               return;
             }

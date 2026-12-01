@@ -15,9 +15,40 @@
         "padding_top": 28,
         "padding_bottom": 28
       }
+    },
+    "about_us_newsletter_E8cyMj": {
+      "type": "about-us-newsletter",
+      "name": "About Us Newsletter",
+      "settings": {
+        "heading": "GET THE LATEST TRENDS FIRST",
+        "email_label": "ENTER YOUR EMAIL",
+        "success_message": "Thanks for subscribing!",
+        "color_scheme": "",
+        "heading_size_desktop": 20,
+        "heading_size_mobile": 18,
+        "padding_top": 16,
+        "padding_bottom": 48,
+        "padding_top_mobile": 16,
+        "padding_bottom_mobile": 32,
+        "facebook_link": "https://www.facebook.com/iznikfashion",
+        "show_facebook": true,
+        "instagram_link": "https://www.instagram.com/iznikfashion/",
+        "show_instagram": true,
+        "pinterest_link": "https://www.pinterest.com/Iznikfashion/",
+        "show_pinterest": true,
+        "youtube_link": "https://www.youtube.com/@iznikfashions9075",
+        "show_youtube": true,
+        "tiktok_link": "https://www.tiktok.com/@iznikfashion",
+        "show_tiktok": true,
+        "whatsapp_link": "https://wa.me/+923060412412",
+        "show_whatsapp": true,
+        "vimeo_link": "https://vimeo.com/iznikfashion?fl=pl&fe=by",
+        "show_vimeo": true
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "about_us_newsletter_E8cyMj"
   ]
 }

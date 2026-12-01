@@ -680,6 +680,7 @@ a.product__text {
   display: block;
   height: auto;
   margin: auto;
+   width: 100%;
 }
 
 .product-media-modal__content .media {
@@ -714,10 +715,6 @@ a.product__text {
 @media screen and (min-width: 750px) {
   .product-media-modal__content {
     padding: 2rem 11rem;
-  }
-
-  .product-media-modal__content > * {
-    width: 100%;
   }
 
   .product-media-modal__content > * + * {
@@ -756,6 +753,93 @@ a.product__text {
   height: auto;
   margin: 0;
   width: 2.2rem;
+}
+.product-media-container.global-media-settings::after {
+  content: none;
+  display: none;
+}
+.product-media-modal__controls {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .product-media-modal__toggle {
+    display: none;
+  }
+
+  .product-media-modal__controls {
+    position: fixed;
+    z-index: 3;
+    right: 0;
+    bottom: 3.2rem;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    gap: 1.6rem;
+    pointer-events: none;
+  }
+
+  .product-media-modal__control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.6rem;
+    height: 4.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(var(--color-background));
+    color: rgba(var(--color-foreground), 0.8);
+    cursor: pointer;
+    box-shadow: 0 0.4rem 1.8rem rgba(0, 0, 0, 0.12);
+    pointer-events: auto;
+  }
+
+  .product-media-modal__control .svg-wrapper {
+    display: flex;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .product-media-modal__control .icon {
+    width: 100%;
+    height: 100%;
+  }
+
+  .product-media-modal__control:first-child .icon {
+    transform: rotate(90deg);
+  }
+
+  .product-media-modal__control:last-child .icon {
+    transform: rotate(-90deg);
+  }
+
+  .product-media-modal__content {
+    display: flex;
+    align-items: flex-start;
+    height: 100vh;
+    max-height: 100vh;
+    overflow-x: auto;
+    overflow-y: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .product-media-modal__content::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-media-modal__content > *:not(.active) {
+    display: block;
+  }
+
+  .product-media-modal__content > * {
+    flex: 0 0 100%;
+    min-width: 100%;
+    scroll-snap-align: start;
+  }
 }
 
 /* Product popup */
