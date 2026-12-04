@@ -52,6 +52,12 @@
   {%- assign show_sleeve_styles = true -%}
 {%- endif -%}
 
+{%- assign iv65_style_options = 'Frock Style,Lehenga Choli' | split: ',' -%}
+{%- assign show_iv65_styles = false -%}
+{%- if is_stitched_variant and product.tags contains 'IV-65-style' -%}
+  {%- assign show_iv65_styles = true -%}
+{%- endif -%}
+
 {%- comment -%}
   Resolve only the rules whose tag exists on the main product. Duplicate
   product handles are ignored when multiple tags point to the same product.
@@ -83,7 +89,7 @@
   data-form-id="{{ product_form_id }}"
   data-selected-variant-id="{{ selected_variant.id }}"
   data-add-on-count="{{ add_on_products.size | default: 0 }}"
-  {% if add_on_products == blank and show_sleeve_styles == false and request.design_mode == false %}hidden{% endif %}
+  {% if add_on_products == blank and show_sleeve_styles == false and show_iv65_styles == false and request.design_mode == false %}hidden{% endif %}
 >
   {%- if add_on_products != blank -%}
     <div class="variant-add-ons__list">
@@ -132,7 +138,7 @@
   {%- endif -%}
 
   {%- if show_sleeve_styles -%}
-    <fieldset class="sleeve-style-picker">
+    <fieldset class="sleeve-style-picker" data-style-picker>
       <legend class="variant-add-ons__heading">Select Your Preferred Sleeve Style</legend>
       <div class="sleeve-style-picker__list" role="radiogroup" aria-label="Select Your Preferred Sleeve Style">
         {%- for sleeve_style in sleeve_style_options -%}
@@ -154,6 +160,32 @@
         {%- endfor -%}
       </div>
       <p class="sleeve-style-picker__error" data-sleeve-style-error role="alert" hidden>Please select a sleeve style.</p>
+    </fieldset>
+  {%- endif -%}
+
+  {%- if show_iv65_styles -%}
+    <fieldset class="sleeve-style-picker" data-style-picker>
+      <legend class="variant-add-ons__heading">Select Your Preferred Style</legend>
+      <div class="sleeve-style-picker__list" role="radiogroup" aria-label="Select Your Preferred Style">
+        {%- for iv65_style in iv65_style_options -%}
+          {%- assign iv65_style_input_id = 'IV65Style-' | append: section_id | append: '-' | append: forloop.index -%}
+          <div class="sleeve-style-picker__option">
+            <input
+              id="{{ iv65_style_input_id }}"
+              class="sleeve-style-picker__input"
+              type="radio"
+              name="properties[Style]"
+              value="{{ iv65_style | strip | escape }}"
+              data-sleeve-style
+            >
+            <label class="sleeve-style-picker__label" for="{{ iv65_style_input_id }}">
+              <span class="sleeve-style-picker__radio" aria-hidden="true"></span>
+              <span class="sleeve-style-picker__title">{{ iv65_style | strip | escape }}</span>
+            </label>
+          </div>
+        {%- endfor -%}
+      </div>
+      <p class="sleeve-style-picker__error" data-sleeve-style-error role="alert" hidden>Please select a style.</p>
     </fieldset>
   {%- endif -%}
 </variant-add-on-products>
@@ -380,31 +412,38 @@ if (!customElements.get('variant-add-on-products')) {
         this.unsubscribeVariant?.();
       }
 
-      getSleeveStylePicker() {
-        return this.querySelector('.sleeve-style-picker');
+      getStylePickers() {
+        return Array.from(this.querySelectorAll('.sleeve-style-picker'));
       }
 
-      getSelectedSleeveStyle() {
-        return this.querySelector('[data-sleeve-style]:checked');
+      getSelectedStyleInputs() {
+        return Array.from(this.querySelectorAll('[data-sleeve-style]:checked'));
       }
 
       validateSleeveStyle() {
-        const picker = this.getSleeveStylePicker();
-        const selectedStyle = this.getSelectedSleeveStyle();
-        const error = this.querySelector('[data-sleeve-style-error]');
+        const pickers = this.getStylePickers();
+        let firstInvalidPicker = null;
 
-        if (picker && !selectedStyle) {
-          if (error) error.hidden = false;
+        pickers.forEach((picker) => {
+          const selectedStyle = picker.querySelector('[data-sleeve-style]:checked');
+          const error = picker.querySelector('[data-sleeve-style-error]');
 
-          picker.scrollIntoView({
+          if (!selectedStyle) {
+            if (error) error.hidden = false;
+            if (!firstInvalidPicker) firstInvalidPicker = picker;
+          } else if (error) {
+            error.hidden = true;
+          }
+        });
+
+        if (firstInvalidPicker) {
+          firstInvalidPicker.scrollIntoView({
             behavior: 'smooth',
             block: 'center'
           });
 
           return false;
         }
-
-        if (error) error.hidden = true;
 
         return true;
       }
@@ -452,15 +491,16 @@ if (!customElements.get('variant-add-on-products')) {
           this.querySelector('[data-add-on-variant]:checked')
         );
 
-        const hasSelectedSleeveStyle = Boolean(
-          this.getSelectedSleeveStyle()
-        );
+        this.getStylePickers().forEach((picker) => {
+          const hasSelectedStyle = Boolean(
+            picker.querySelector('[data-sleeve-style]:checked')
+          );
+          const error = picker.querySelector('[data-sleeve-style-error]');
 
-        const error = this.querySelector('[data-sleeve-style-error]');
-
-        if (error && hasSelectedSleeveStyle) {
-          error.hidden = true;
-        }
+          if (error && hasSelectedStyle) {
+            error.hidden = true;
+          }
+        });
 
         // Keep Buy Now visible.
         // Only hide it when an add-on is selected.
@@ -481,7 +521,7 @@ if (!customElements.get('variant-add-on-products')) {
           return;
         }
 
-        const selectedSleeveStyle = this.getSelectedSleeveStyle();
+        const selectedStyleInputs = this.getSelectedStyleInputs();
 
         const selectedAddOns = Array.from(
           this.querySelectorAll('[data-add-on-variant]:checked')
@@ -490,22 +530,24 @@ if (!customElements.get('variant-add-on-products')) {
         if (!this.form) return;
 
         const temporaryFields = [];
+        const restoredInputs = [];
 
-        // Add sleeve style as a product property.
-        const sleeveStyleName = selectedSleeveStyle?.getAttribute('name');
+        // Add selected style options as product properties.
+        selectedStyleInputs.forEach((selectedInput) => {
+          const propertyName = selectedInput.getAttribute('name');
+          if (!propertyName) return;
 
-        if (selectedSleeveStyle && sleeveStyleName) {
-          selectedSleeveStyle.removeAttribute('name');
+          selectedInput.removeAttribute('name');
+          restoredInputs.push({ input: selectedInput, name: propertyName });
 
-          const sleeveStyleProperty = document.createElement('input');
+          const styleProperty = document.createElement('input');
+          styleProperty.type = 'hidden';
+          styleProperty.name = propertyName;
+          styleProperty.value = selectedInput.value;
 
-          sleeveStyleProperty.type = 'hidden';
-          sleeveStyleProperty.name = 'properties[Sleeve Style]';
-          sleeveStyleProperty.value = selectedSleeveStyle.value;
-
-          this.form.appendChild(sleeveStyleProperty);
-          temporaryFields.push(sleeveStyleProperty);
-        }
+          this.form.appendChild(styleProperty);
+          temporaryFields.push(styleProperty);
+        });
 
         // Add selected add-on products.
         selectedAddOns.forEach((checkbox) => {
@@ -533,12 +575,9 @@ if (!customElements.get('variant-add-on-products')) {
         setTimeout(() => {
           temporaryFields.forEach((field) => field.remove());
 
-          if (selectedSleeveStyle && sleeveStyleName) {
-            selectedSleeveStyle.setAttribute(
-              'name',
-              sleeveStyleName
-            );
-          }
+          restoredInputs.forEach(({ input, name }) => {
+            input.setAttribute('name', name);
+          });
         });
       }
     }
