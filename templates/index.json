@@ -15,15 +15,15 @@
         "slide_7LUpFV": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/main_banner_copy_cc490f79-5f45-412b-9116-d6f478936dc9.jpg",
-            "mobile_image": "shopify://shop_images/MOBILE_BANNER_04599147-3e2f-4895-b462-f2091feee61f.jpg",
+            "image": "shopify://shop_images/main-banner_d98038eb-a60b-4757-a2f1-5370440ef9cd.jpg",
+            "mobile_image": "shopify://shop_images/MOBILE-BANNER_dfa9452e-e75f-45b2-ad0e-4cf7f3c9e635.jpg",
             "eyebrow": "New collection",
             "subtitle": "",
             "heading": "",
             "description": "<p>Refined Allure</p>",
             "button_text": "SHOP NOW",
             "button_style": true,
-            "button_link": "shopify://collections/unstitched"
+            "button_link": "shopify://collections/velvet-26-vol-ii"
           }
         },
         "slide_Wd4dkA": {
@@ -93,14 +93,14 @@
         "heading_UTKAwT": {
           "type": "heading",
           "settings": {
-            "heading": "KHADDAR ’26",
+            "heading": "VELVET ’26 | The Winter Edit&nbsp;",
             "heading_size": "h1"
           }
         },
         "text_E6CJfM": {
           "type": "text",
           "settings": {
-            "text": "<p>Winter dressing, reimagined through colour, texture and intricate detail. From expressive embroideries to refined finishing touches, each ensemble brings its own character to the season. Thoughtfully paired with elegant shawls, the collection offers a balance of contemporary appeal and understated elegance.</p>"
+            "text": "<p>An ode to timeless elegance, Velvet’26 brings together rich hues, intricate embroidery and luxurious textures. Designed for the season’s most memorable moments, each ensemble.</p>"
           }
         }
       },
@@ -137,7 +137,7 @@
         "grid_item_NrCpz8": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/formal_a5b08d58-5773-4925-b327-b1d91042af07.png",
+            "image": "shopify://shop_images/formalll_98696eb3-59bc-4d6c-a8d8-0fefeb0fcfb4.png",
             "title": "Formal wear",
             "button_label": "View Products",
             "link": "shopify://collections/chinon-chiffon-vol-iii"
