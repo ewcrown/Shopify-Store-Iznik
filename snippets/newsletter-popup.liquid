@@ -1,0 +1,623 @@
+{%- if settings.newsletter_popup_enabled -%}
+  {%- liquid
+    assign popup_image = settings.newsletter_popup_image
+    assign popup_flow = settings.newsletter_popup_flow | default: 'two_step'
+    assign popup_delay = settings.newsletter_popup_delay | default: 3 | times: 1000
+    assign popup_cookie_days = settings.newsletter_popup_cookie_days | default: 30
+    assign popup_test_mode = settings.newsletter_popup_test_mode
+    assign show_image_mobile = settings.newsletter_popup_show_image_mobile
+
+    assign bg_color = settings.newsletter_popup_bg_color | default: '#F5F5F3'
+    assign text_color = settings.newsletter_popup_text_color | default: '#111111'
+    assign btn_bg_color = settings.newsletter_popup_btn_bg_color | default: '#1C2229'
+    assign btn_text_color = settings.newsletter_popup_btn_text_color | default: '#FFFFFF'
+
+    assign brand_text = settings.newsletter_popup_brand_text
+    assign subtitle_text = settings.newsletter_popup_subtitle
+    assign heading_text = settings.newsletter_popup_heading
+    assign yes_label = settings.newsletter_popup_yes_label | default: 'YES'
+    assign no_label = settings.newsletter_popup_no_label | default: "NO, I'LL PAY FULL PRICE"
+    assign email_placeholder = settings.newsletter_popup_email_placeholder | default: 'Enter your email address'
+    assign submit_label = settings.newsletter_popup_submit_label | default: 'SUBSCRIBE'
+    assign success_heading = settings.newsletter_popup_success_heading | default: 'THANK YOU!'
+    assign success_message = settings.newsletter_popup_success_message | default: 'You are now subscribed to our newsletter.'
+  -%}
+
+  <div
+    id="iz-newsletter-popup"
+    class="iz-nl-popup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="iz-nl-popup-heading"
+    aria-hidden="true"
+    data-delay="{{ popup_delay }}"
+    data-cookie-days="{{ popup_cookie_days }}"
+    data-flow="{{ popup_flow }}"
+    data-test-mode="{% if request.design_mode and popup_test_mode %}true{% else %}false{% endif %}"
+    style="
+      --iz-nl-bg: {{ bg_color }};
+      --iz-nl-text: {{ text_color }};
+      --iz-nl-btn-bg: {{ btn_bg_color }};
+      --iz-nl-btn-text: {{ btn_text_color }};
+    "
+  >
+    <div class="iz-nl-popup__backdrop" data-nl-dismiss></div>
+
+    <div class="iz-nl-popup__dialog">
+      <div class="iz-nl-popup__media{% unless show_image_mobile %} iz-nl-popup__media--hide-mobile{% endunless %}">
+        {%- if popup_image != blank -%}
+          <img
+            src="{{ popup_image | image_url: width: 900 }}"
+            srcset="
+              {{ popup_image | image_url: width: 500 }} 500w,
+              {{ popup_image | image_url: width: 750 }} 750w,
+              {{ popup_image | image_url: width: 900 }} 900w
+            "
+            sizes="(max-width: 749px) 100vw, 400px"
+            alt="{{ popup_image.alt | default: brand_text | escape }}"
+            loading="lazy"
+            width="{{ popup_image.width }}"
+            height="{{ popup_image.height }}"
+            class="iz-nl-popup__img"
+          >
+        {%- else -%}
+          <div class="iz-nl-popup__placeholder">
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'iz-nl-popup__placeholder-svg' }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="iz-nl-popup__content">
+        <button
+          type="button"
+          class="iz-nl-popup__close"
+          aria-label="{{ 'accessibility.close' | t }}"
+          data-nl-dismiss
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M14 4L4 14M4 4L14 14" stroke="currentColor" stroke-width="1.35" stroke-linecap="square"/>
+          </svg>
+        </button>
+
+        <div class="iz-nl-popup__inner">
+          {%- if brand_text != blank -%}
+            <p class="iz-nl-popup__brand">{{ brand_text | escape }}</p>
+          {%- endif -%}
+
+          {%- if subtitle_text != blank -%}
+            <p class="iz-nl-popup__subtitle">{{ subtitle_text | escape }}</p>
+          {%- endif -%}
+
+          {%- if heading_text != blank -%}
+            <h2 id="iz-nl-popup-heading" class="iz-nl-popup__heading">{{ heading_text | escape }}</h2>
+          {%- endif -%}
+
+          {%- form 'customer', id: 'NewsletterPopupForm', class: 'iz-nl-popup__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter,popup">
+
+            {%- if form.posted_successfully? -%}
+              <div class="iz-nl-popup__success" data-nl-success="true">
+                {%- if success_heading != blank -%}
+                  <p class="iz-nl-popup__success-title">{{ success_heading | escape }}</p>
+                {%- endif -%}
+                {%- if success_message != blank -%}
+                  <p class="iz-nl-popup__success-text">{{ success_message | escape }}</p>
+                {%- endif -%}
+                <button
+                  type="button"
+                  class="iz-nl-popup__btn iz-nl-popup__btn--primary"
+                  data-nl-dismiss-subscribed
+                >
+                  {{ 'general.continue_shopping' | t | upcase }}
+                </button>
+              </div>
+            {%- else -%}
+              {%- if popup_flow == 'two_step' and form.errors == blank -%}
+                <div class="iz-nl-popup__step-one" data-nl-step="1">
+                  <button
+                    type="button"
+                    class="iz-nl-popup__btn iz-nl-popup__btn--primary"
+                    data-nl-go-step-two
+                  >
+                    {{ yes_label | escape }}
+                  </button>
+                  {%- if no_label != blank -%}
+                    <button
+                      type="button"
+                      class="iz-nl-popup__btn iz-nl-popup__btn--secondary"
+                      data-nl-dismiss
+                    >
+                      {{ no_label | escape }}
+                    </button>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              <div
+                class="iz-nl-popup__step-two{% if popup_flow == 'two_step' and form.errors == blank %} iz-nl-popup__step-two--hidden{% endif %}"
+                data-nl-step="2"
+                {% if form.errors %}data-nl-has-errors="true"{% endif %}
+              >
+                <div class="iz-nl-popup__input-wrap">
+                  <label class="visually-hidden" for="NewsletterPopupEmail">{{ 'newsletter.label' | t }}</label>
+                  <input
+                    id="NewsletterPopupEmail"
+                    type="email"
+                    name="contact[email]"
+                    class="iz-nl-popup__input"
+                    value="{{ form.email }}"
+                    aria-required="true"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    autocomplete="email"
+                    placeholder="{{ email_placeholder | escape }}"
+                    required
+                    {% if form.errors %}
+                      aria-invalid="true"
+                      aria-describedby="NewsletterPopupError"
+                    {% endif %}
+                  >
+                </div>
+
+                {%- if form.errors -%}
+                  <p id="NewsletterPopupError" class="iz-nl-popup__error" role="alert">
+                    {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+                  </p>
+                {%- endif -%}
+
+                <button
+                  type="submit"
+                  class="iz-nl-popup__btn iz-nl-popup__btn--primary"
+                  name="commit"
+                >
+                  {{ submit_label | escape }}
+                </button>
+
+                {%- if no_label != blank -%}
+                  <button
+                    type="button"
+                    class="iz-nl-popup__btn iz-nl-popup__btn--secondary"
+                    data-nl-dismiss
+                  >
+                    {{ no_label | escape }}
+                  </button>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .iz-nl-popup {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .iz-nl-popup.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .iz-nl-popup__backdrop {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.58);
+      cursor: pointer;
+    }
+
+    .iz-nl-popup__dialog {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 46% 54%;
+      width: 100%;
+      max-width: 780px;
+      min-height: 470px;
+      background-color: var(--iz-nl-bg);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+      overflow: hidden;
+      transform: translateY(12px) scale(0.985);
+      transition: transform 0.28s ease;
+    }
+
+    .iz-nl-popup.is-open .iz-nl-popup__dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .iz-nl-popup__media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 470px;
+      background-color: #d7d4ca;
+    }
+
+    .iz-nl-popup__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .iz-nl-popup__placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .iz-nl-popup__placeholder-svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.45;
+    }
+
+    .iz-nl-popup__content {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 52px 40px;
+      background-color: var(--iz-nl-bg);
+      color: var(--iz-nl-text);
+      text-align: center;
+    }
+
+    .iz-nl-popup__close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--iz-nl-text);
+      cursor: pointer;
+      padding: 0;
+      opacity: 0.78;
+      transition: opacity 0.2s ease;
+    }
+
+    .iz-nl-popup__close:hover {
+      opacity: 1;
+    }
+
+    .iz-nl-popup__inner {
+      width: 100%;
+      max-width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .iz-nl-popup__brand {
+      margin: 0 0 22px;
+      font-family: var(--font-heading-family, inherit);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      line-height: 1.2;
+      text-transform: uppercase;
+      color: var(--iz-nl-text);
+    }
+
+    .iz-nl-popup__subtitle {
+      margin: 0 0 8px;
+      font-family: var(--font-body-family, inherit);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      line-height: 1.3;
+      text-transform: uppercase;
+      color: var(--iz-nl-text);
+    }
+
+    .iz-nl-popup__heading {
+      margin: 0 0 28px;
+      font-family: var(--font-heading-family, inherit);
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.08;
+      text-transform: uppercase;
+      color: var(--iz-nl-text);
+    }
+
+    .iz-nl-popup__form {
+      width: 100%;
+    }
+
+    .iz-nl-popup__step-one,
+    .iz-nl-popup__step-two,
+    .iz-nl-popup__success {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .iz-nl-popup__step-two--hidden {
+      display: none;
+    }
+
+    .iz-nl-popup__input-wrap {
+      width: 100%;
+    }
+
+    .iz-nl-popup__input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid rgba(0, 0, 0, 0.28);
+      border-radius: 0;
+      background-color: #ffffff;
+      color: #111111;
+      font-family: var(--font-body-family, inherit);
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;
+    }
+
+    .iz-nl-popup__input:focus {
+      border-color: var(--iz-nl-btn-bg);
+    }
+
+    .iz-nl-popup__input::placeholder {
+      color: #777777;
+    }
+
+    .iz-nl-popup__btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 18px;
+      font-family: var(--font-body-family, inherit);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 0;
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .iz-nl-popup__btn--primary {
+      background-color: var(--iz-nl-btn-bg);
+      color: var(--iz-nl-btn-text);
+      border: 1px solid var(--iz-nl-btn-bg);
+    }
+
+    .iz-nl-popup__btn--primary:hover {
+      opacity: 0.9;
+    }
+
+    .iz-nl-popup__btn--secondary {
+      background-color: transparent;
+      color: var(--iz-nl-text);
+      border: 1px solid rgba(0, 0, 0, 0.28);
+      font-weight: 500;
+    }
+
+    .iz-nl-popup__btn--secondary:hover {
+      border-color: var(--iz-nl-text);
+    }
+
+    .iz-nl-popup__error {
+      margin: 0;
+      font-size: 12px;
+      color: #b91c1c;
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .iz-nl-popup__success-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--iz-nl-text);
+    }
+
+    .iz-nl-popup__success-text {
+      margin: 0 0 10px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--iz-nl-text);
+      opacity: 0.85;
+    }
+
+    @media screen and (max-width: 749px) {
+      .iz-nl-popup__dialog {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        max-width: 420px;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+
+      .iz-nl-popup__media {
+        min-height: 200px;
+        height: 210px;
+      }
+
+      .iz-nl-popup__media--hide-mobile {
+        display: none;
+      }
+
+      .iz-nl-popup__content {
+        padding: 38px 24px 32px;
+      }
+
+      .iz-nl-popup__brand {
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+
+      .iz-nl-popup__subtitle {
+        font-size: 12px;
+      }
+
+      .iz-nl-popup__heading {
+        font-size: 30px;
+        margin-bottom: 22px;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'iznik_newsletter_popup_state';
+      var popup = document.getElementById('iz-newsletter-popup');
+      if (!popup) return;
+
+      var delay = parseInt(popup.getAttribute('data-delay') || '3000', 10);
+      var cookieDays = parseInt(popup.getAttribute('data-cookie-days') || '30', 10);
+      var testMode = popup.getAttribute('data-test-mode') === 'true';
+
+      function setCookie(name, value, days) {
+        try {
+          var maxAge = days * 24 * 60 * 60;
+          document.cookie =
+            name +
+            '=' +
+            encodeURIComponent(value) +
+            '; max-age=' +
+            maxAge +
+            '; path=/; SameSite=Lax';
+        } catch (e) {}
+      }
+
+      function getCookie(name) {
+        try {
+          var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+          return match ? decodeURIComponent(match[1]) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveState(status) {
+        var expiresAt = Date.now() + cookieDays * 24 * 60 * 60 * 1000;
+        var payload = JSON.stringify({ status: status, expiresAt: expiresAt });
+        try {
+          window.localStorage.setItem(STORAGE_KEY, payload);
+        } catch (e) {}
+        setCookie(STORAGE_KEY, status, cookieDays);
+      }
+
+      function hasActiveState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && parsed.expiresAt && parsed.expiresAt > Date.now()) {
+              return true;
+            }
+            window.localStorage.removeItem(STORAGE_KEY);
+          }
+        } catch (e) {}
+
+        var cookieVal = getCookie(STORAGE_KEY);
+        return cookieVal === 'dismissed' || cookieVal === 'subscribed';
+      }
+
+      function openPopup() {
+        popup.classList.add('is-open');
+        popup.setAttribute('aria-hidden', 'false');
+        document.documentElement.style.overflow = 'hidden';
+      }
+
+      function closePopup(status) {
+        popup.classList.remove('is-open');
+        popup.setAttribute('aria-hidden', 'true');
+        document.documentElement.style.overflow = '';
+        if (!testMode && status) {
+          saveState(status);
+        }
+      }
+
+      var successEl = popup.querySelector('[data-nl-success="true"]');
+      var stepTwoEl = popup.querySelector('[data-nl-step="2"]');
+      var stepOneEl = popup.querySelector('[data-nl-step="1"]');
+      var hasErrors = stepTwoEl && stepTwoEl.getAttribute('data-nl-has-errors') === 'true';
+      var formEl = popup.querySelector('form');
+
+      if (successEl) {
+        if (!testMode) {
+          saveState('subscribed');
+        }
+        openPopup();
+      } else if (hasErrors) {
+        openPopup();
+      } else if (testMode || !hasActiveState()) {
+        setTimeout(openPopup, Math.max(0, delay));
+      }
+
+      var goStepTwoBtn = popup.querySelector('[data-nl-go-step-two]');
+      if (goStepTwoBtn && stepOneEl && stepTwoEl) {
+        goStepTwoBtn.addEventListener('click', function () {
+          stepOneEl.style.display = 'none';
+          stepTwoEl.classList.remove('iz-nl-popup__step-two--hidden');
+          var emailInput = stepTwoEl.querySelector('input[type="email"]');
+          if (emailInput) {
+            setTimeout(function () {
+              emailInput.focus();
+            }, 50);
+          }
+        });
+      }
+
+      if (formEl) {
+        formEl.addEventListener('submit', function () {
+          var emailInput = formEl.querySelector('input[type="email"]');
+          if (emailInput && emailInput.checkValidity() && !testMode) {
+            saveState('subscribed');
+          }
+        });
+      }
+
+      var dismissTriggers = popup.querySelectorAll('[data-nl-dismiss]');
+      dismissTriggers.forEach(function (el) {
+        el.addEventListener('click', function () {
+          closePopup(successEl ? 'subscribed' : 'dismissed');
+        });
+      });
+
+      var subscribedCloseBtn = popup.querySelector('[data-nl-dismiss-subscribed]');
+      if (subscribedCloseBtn) {
+        subscribedCloseBtn.addEventListener('click', function () {
+          closePopup('subscribed');
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && popup.classList.contains('is-open')) {
+          closePopup(successEl ? 'subscribed' : 'dismissed');
+        }
+      });
+    })();
+  </script>
+{%- endif -%}

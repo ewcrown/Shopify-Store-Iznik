@@ -134,6 +134,7 @@
     "cart_color_scheme": "scheme-1",
     "launch_countdown_mode": "enabled",
     "launch_datetime": "2026-12-02 16:00",
+    "newsletter_popup_image": "shopify://shop_images/5_b95acc57-570f-4d48-a87d-c9387b081943.jpg",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",

@@ -1501,5 +1501,169 @@
         "placeholder": "2026-09-30 14:00"
       }
     ]
+  },
+  {
+    "name": "Newsletter Popup",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "checkbox",
+        "id": "newsletter_popup_enabled",
+        "label": "Enable newsletter popup",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "newsletter_popup_flow",
+        "label": "Form display mode",
+        "options": [
+          {
+            "value": "two_step",
+            "label": "Two-step (YES button reveals email form)"
+          },
+          {
+            "value": "direct",
+            "label": "Direct (Show email input immediately)"
+          }
+        ],
+        "default": "two_step"
+      },
+      {
+        "type": "range",
+        "id": "newsletter_popup_delay",
+        "min": 0,
+        "max": 30,
+        "step": 1,
+        "unit": "s",
+        "label": "Popup delay",
+        "default": 3
+      },
+      {
+        "type": "range",
+        "id": "newsletter_popup_cookie_days",
+        "min": 5,
+        "max": 365,
+        "step": 5,
+        "unit": "d",
+        "label": "Hide popup after close or subscribe",
+        "info": "Number of days before the popup can appear again (saved in cookie and localStorage).",
+        "default": 30
+      },
+      {
+        "type": "checkbox",
+        "id": "newsletter_popup_test_mode",
+        "label": "Always show in Theme Editor",
+        "info": "Ignores dismissed/subscribed state while customizing inside the Shopify Theme Editor.",
+        "default": false
+      },
+      {
+        "type": "header",
+        "content": "Image (Left Side)"
+      },
+      {
+        "type": "image_picker",
+        "id": "newsletter_popup_image",
+        "label": "Popup image"
+      },
+      {
+        "type": "checkbox",
+        "id": "newsletter_popup_show_image_mobile",
+        "label": "Show image on mobile",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Text & Buttons (Right Side)"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_popup_brand_text",
+        "label": "Top brand text",
+        "default": "IZNIK"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_popup_subtitle",
+        "label": "Subtitle",
+        "default": "WOULD YOU LIKE"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_popup_heading",
+        "label": "Main heading",
+        "default": "10% OFF?"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_popup_yes_label",
+        "label": "Primary button text (Step 1)",
+        "default": "YES"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_popup_no_label",
+        "label": "Dismiss button text",
+        "default": "NO, I'LL PAY FULL PRICE"
+      },
+      {
+        "type": "header",
+        "content": "Email Form & Success Message"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_popup_email_placeholder",
+        "label": "Email input placeholder",
+        "default": "Enter your email address"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_popup_submit_label",
+        "label": "Subscribe submit button text",
+        "default": "SUBSCRIBE"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_popup_success_heading",
+        "label": "Success heading",
+        "default": "THANK YOU!"
+      },
+      {
+        "type": "text",
+        "id": "newsletter_popup_success_message",
+        "label": "Success message",
+        "default": "You are now subscribed to our newsletter."
+      },
+      {
+        "type": "header",
+        "content": "Colors"
+      },
+      {
+        "type": "color",
+        "id": "newsletter_popup_bg_color",
+        "label": "Right panel background",
+        "default": "#F5F5F3"
+      },
+      {
+        "type": "color",
+        "id": "newsletter_popup_text_color",
+        "label": "Text color",
+        "default": "#111111"
+      },
+      {
+        "type": "color",
+        "id": "newsletter_popup_btn_bg_color",
+        "label": "Primary button background",
+        "default": "#1C2229"
+      },
+      {
+        "type": "color",
+        "id": "newsletter_popup_btn_text_color",
+        "label": "Primary button text",
+        "default": "#FFFFFF"
+      }
+    ]
   }
 ]
