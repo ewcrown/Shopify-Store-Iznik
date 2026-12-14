@@ -5,10 +5,11 @@
       if request.path contains '/pages/iznik-studio'
         assign is_home_studio = true
       endif
-      if collection.tags contains 'studio'
-        assign is_studio = true
-      endif
-      if product.tags contains 'studio'
+      if request.page_type == 'collection'
+        if collection.metafields.custom.is_iznik_studio.value == true or collection.metafields.custom.is_iznik_studio == true
+          assign is_studio = true
+        endif
+      elsif product.tags contains 'studio'
         assign is_studio = true
       endif
 

@@ -315,7 +315,11 @@
 
     {%- liquid
       assign is_studio = false
-      if request.path contains 'studio' or collection.tags contains 'studio' or product.tags contains 'studio'
+      if request.page_type == 'collection'
+        if collection.metafields.custom.is_iznik_studio.value == true or collection.metafields.custom.is_iznik_studio == true
+          assign is_studio = true
+        endif
+      elsif request.path contains 'studio' or product.tags contains 'studio'
         assign is_studio = true
       endif
     -%}

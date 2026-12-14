@@ -101,51 +101,17 @@
       role="list"
     >
       {%- comment -%}
-        Studio products: Vimeo video is the FIRST slide (is-active).
-        Non-studio products: Vimeo video is the LAST slide (not active).
+        Studio products: Vimeo video is the LAST slide (not active).
       {%- endcomment -%}
-
-      {%- if has_vimeo and is_studio -%}
-        {%- assign vimeo_aspect_ratio = product.featured_media.preview_image.aspect_ratio | default: product.featured_media.aspect_ratio | default: 0.666667 -%}
-        {%- assign vimeo_padding_top = 1 | divided_by: vimeo_aspect_ratio | times: 100 -%}
-        <li
-          id="Slide-{{ section.id }}-vimeo"
-          class="product__media-item grid__item slider__slide is-active product__media-item--full{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
-          data-media-id="{{ section.id }}-vimeo"
-        >
-          <div
-            class="product-media-container global-media-settings gradient studio-gallery__media-container"
-            style="--ratio: {{ vimeo_aspect_ratio }}; --preview-ratio: {{ vimeo_aspect_ratio }};"
-          >
-            <div
-              class="product__media media media--transparent studio-gallery__video-wrapper"
-              style="padding-top: {{ vimeo_padding_top }}% !important; height: 0 !important; aspect-ratio: {{ vimeo_aspect_ratio }} !important;"
-            >
-              <iframe
-                src="{{ vimeo_embed_url }}"
-                class="studio-gallery__video"
-                frameborder="0"
-                allow="autoplay; fullscreen"
-                allowfullscreen
-                loading="lazy"
-                title="{{ product.title | escape }}"
-              ></iframe>
-            </div>
-          </div>
-        </li>
-      {%- endif -%}
 
       {%- if product.selected_or_first_available_variant.featured_media != null -%}
         {%- assign featured_media = product.selected_or_first_available_variant.featured_media -%}
         <li
           id="Slide-{{ section.id }}-{{ featured_media.id }}"
-          class="product__media-item grid__item slider__slide{% if has_vimeo and is_studio == false %} is-active{% elsif has_vimeo == false %} is-active{% endif %}{% if single_media_visible %} product__media-item--single{% endif %}{% if featured_media.media_type != 'image' %} product__media-item--full{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          class="product__media-item grid__item slider__slide is-active{% if single_media_visible %} product__media-item--single{% endif %}{% if featured_media.media_type != 'image' %} product__media-item--full{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
           data-media-id="{{ section.id }}-{{ featured_media.id }}"
         >
           {%- assign media_position = 1 -%}
-          {%- if has_vimeo and is_studio -%}
-            {%- assign media_position = 2 -%}
-          {%- endif -%}
           {% render 'product-thumbnail',
             media: featured_media,
             media_count: media_count,
@@ -203,7 +169,7 @@
         {%- endunless -%}
       {%- endfor -%}
 
-      {%- if has_vimeo and is_studio == false -%}
+      {%- if has_vimeo and is_studio -%}
         {%- assign vimeo_aspect_ratio = product.featured_media.preview_image.aspect_ratio | default: product.featured_media.aspect_ratio | default: 0.666667 -%}
         {%- assign vimeo_padding_top = 1 | divided_by: vimeo_aspect_ratio | times: 100 -%}
         <li
@@ -482,8 +448,8 @@
           {%- endunless -%}
         {%- endfor -%}
 
-        {%- comment -%} Non-studio: Vimeo thumbnail LAST {%- endcomment -%}
-        {%- if has_vimeo and is_studio == false -%}
+        {%- comment -%} Studio: Vimeo thumbnail LAST {%- endcomment -%}
+        {%- if has_vimeo and is_studio -%}
           {%- assign vimeo_thumb_position = media_count -%}
           <li
             id="Slide-Thumbnails-{{ section.id }}-vimeo"
