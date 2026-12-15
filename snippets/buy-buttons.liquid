@@ -50,6 +50,10 @@
       class="product-form"
       data-hide-errors="{{ gift_card_recipient_feature_active }}"
       data-section-id="{{ section.id }}"
+      {% if settings.stitch_popup_enabled and product.tags contains 'stitch-popup' %}
+        data-stitch-popup="true"
+        data-selected-variant-title="{{ product.selected_or_first_available_variant.title | downcase | escape }}"
+      {% endif %}
     >
       <div class="product-form__error-message-wrapper" role="alert" hidden>
         <span class="svg-wrapper">
