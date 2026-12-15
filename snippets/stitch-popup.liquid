@@ -1,0 +1,177 @@
+{%- if settings.stitch_popup_enabled -%}
+<div
+  id="iz-stitch-popup"
+  class="iz-stitch-popup"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="iz-stitch-popup-message"
+  aria-hidden="true"
+  hidden
+>
+  <div class="iz-stitch-popup__backdrop" data-stitch-popup-close></div>
+
+  <div class="iz-stitch-popup__dialog" role="document">
+    <button
+      type="button"
+      class="iz-stitch-popup__close"
+      aria-label="{{ 'accessibility.close' | t }}"
+      data-stitch-popup-close
+    >
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <path d="M14 4L4 14M4 4L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+      </svg>
+    </button>
+
+    <div class="iz-stitch-popup__body">
+      <p id="iz-stitch-popup-message" class="iz-stitch-popup__message">
+        Please note: Stitched orders are temporarily unavailable due to high order volumes.
+      </p>
+      <button
+        type="button"
+        class="iz-stitch-popup__button button button--primary"
+        data-stitch-popup-close
+      >
+        OK
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  .iz-stitch-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .iz-stitch-popup[hidden] {
+    display: none;
+  }
+
+  .iz-stitch-popup__backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  .iz-stitch-popup__dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 440px;
+    background: rgb(var(--color-background, 255, 255, 255));
+    color: rgb(var(--color-foreground, 18, 18, 18));
+    padding: 36px 28px 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    animation: izStitchPopupFadeIn 0.2s ease-out;
+  }
+
+  @keyframes izStitchPopupFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .iz-stitch-popup__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    opacity: 0.7;
+    transition: opacity 0.15s ease;
+  }
+
+  .iz-stitch-popup__close:hover {
+    opacity: 1;
+  }
+
+  .iz-stitch-popup__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .iz-stitch-popup__message {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+
+  .iz-stitch-popup__button {
+    min-width: 140px;
+    cursor: pointer;
+  }
+
+  product-form[data-stitch-blocked="true"] .product-form__submit,
+  product-form[data-stitch-blocked="true"] .shopify-payment-button,
+  product-form[data-stitch-blocked="true"] .iznik-stitched-size-options,
+  product-form[data-stitch-blocked="true"] variant-add-on-products,
+  .product-form__quantity[data-stitch-blocked="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+  (function () {
+    var popup = document.getElementById('iz-stitch-popup');
+    if (!popup) return;
+
+    var lastFocusedElement = null;
+
+    function closePopup() {
+      if (popup.hidden) return;
+      popup.hidden = true;
+      popup.setAttribute('aria-hidden', 'true');
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+      lastFocusedElement = null;
+    }
+
+    function openPopup(triggerEl) {
+      lastFocusedElement = triggerEl || document.activeElement;
+      popup.hidden = false;
+      popup.setAttribute('aria-hidden', 'false');
+      var okButton = popup.querySelector('.iz-stitch-popup__button');
+      if (okButton) okButton.focus();
+    }
+
+    popup.querySelectorAll('[data-stitch-popup-close]').forEach(function (el) {
+      el.addEventListener('click', closePopup);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !popup.hidden) {
+        closePopup();
+      }
+    });
+
+    window.openIznikStitchPopup = openPopup;
+    window.closeIznikStitchPopup = closePopup;
+  })();
+</script>
+{%- endif -%}

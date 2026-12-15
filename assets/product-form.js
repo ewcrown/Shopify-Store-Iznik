@@ -15,11 +15,34 @@ if (!customElements.get('product-form')) {
         if (document.querySelector('cart-drawer')) this.submitButton.setAttribute('aria-haspopup', 'dialog');
 
         this.hideErrors = this.dataset.hideErrors === 'true';
+
+        if (this.shouldShowStitchPopup()) {
+          this.applyStitchBlockedState(true);
+          if (this.closest('product-info')) {
+            const openPopup = () => {
+              if (typeof window.openIznikStitchPopup === 'function') {
+                window.openIznikStitchPopup(this.submitButton);
+              }
+            };
+            if (typeof window.openIznikStitchPopup === 'function') {
+              openPopup();
+            } else {
+              document.addEventListener('DOMContentLoaded', openPopup, { once: true });
+            }
+          }
+        }
       }
 
       onSubmitHandler(evt) {
         evt.preventDefault();
         if (this.submitButton.getAttribute('aria-disabled') === 'true') return;
+
+        if (this.shouldShowStitchPopup()) {
+          if (typeof window.openIznikStitchPopup === 'function') {
+            window.openIznikStitchPopup(this.submitButton);
+          }
+          return;
+        }
 
         this.handleErrorMessage();
 
@@ -178,6 +201,78 @@ if (!customElements.get('product-form')) {
         } else {
           this.submitButton.removeAttribute('disabled');
           this.submitButtonText.textContent = window.variantStrings.addToCart;
+        }
+      }
+
+      getSelectedVariantTitle() {
+        const selectedVariantEl = this.closest('product-info')?.querySelector(
+          'variant-selects [data-selected-variant]'
+        );
+        if (selectedVariantEl) {
+          try {
+            const selectedVariant = JSON.parse(selectedVariantEl.textContent);
+            if (selectedVariant?.title) {
+              return String(selectedVariant.title).toLowerCase();
+            }
+          } catch (e) {
+            // Fall back to dataset attribute
+          }
+        }
+
+        return (this.dataset.selectedVariantTitle || '').toLowerCase();
+      }
+
+      shouldShowStitchPopup() {
+        if (this.dataset.stitchPopup !== 'true') return false;
+        return !this.getSelectedVariantTitle().includes('unstitched');
+      }
+
+      applyStitchBlockedState(blocked) {
+        if (blocked) {
+          this.dataset.stitchBlocked = 'true';
+        } else {
+          delete this.dataset.stitchBlocked;
+        }
+
+        const setControlDisabled = (el, shouldDisable) => {
+          if (!el) return;
+          if (shouldDisable) {
+            if (!el.disabled) {
+              el.dataset.stitchDisabled = 'true';
+              el.disabled = true;
+            }
+            el.setAttribute('aria-disabled', 'true');
+          } else if (el.dataset.stitchDisabled === 'true') {
+            delete el.dataset.stitchDisabled;
+            el.disabled = false;
+            el.removeAttribute('aria-disabled');
+          }
+        };
+
+        setControlDisabled(this.submitButton, blocked);
+
+        this.querySelectorAll('.shopify-payment-button button, .shopify-payment-button [role="button"]').forEach((btn) => {
+          setControlDisabled(btn, blocked);
+        });
+
+        this.querySelectorAll('.iznik-stitched-size-options input, .iznik-stitched-size-options button, .iznik-stitched-size-options select').forEach((el) => {
+          setControlDisabled(el, blocked);
+        });
+
+        this.querySelectorAll('variant-add-on-products input, variant-add-on-products button, variant-add-on-products select').forEach((el) => {
+          setControlDisabled(el, blocked);
+        });
+
+        const quantitySelector = (this.closest('product-info') || this).querySelector('.product-form__quantity');
+        if (quantitySelector) {
+          if (blocked) {
+            quantitySelector.dataset.stitchBlocked = 'true';
+          } else {
+            delete quantitySelector.dataset.stitchBlocked;
+          }
+          quantitySelector.querySelectorAll('input, button').forEach((el) => {
+            setControlDisabled(el, blocked);
+          });
         }
       }
 

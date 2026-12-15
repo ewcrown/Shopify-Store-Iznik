@@ -134,7 +134,14 @@
     "cart_color_scheme": "scheme-1",
     "launch_countdown_mode": "enabled",
     "launch_datetime": "2026-12-02 16:00",
-    "newsletter_popup_image": "shopify://shop_images/5_b95acc57-570f-4d48-a87d-c9387b081943.jpg",
+    "newsletter_popup_enabled": false,
+    "newsletter_popup_test_mode": false,
+    "newsletter_popup_image": "shopify://shop_images/pop-up-1_jpg.jpg",
+    "newsletter_popup_show_image_mobile": true,
+    "newsletter_popup_brand_text": "YOUR FIRST ORDER, WITH A LITTLE EXTRA",
+    "newsletter_popup_subtitle": "Subscribe to receive 5% off.",
+    "newsletter_popup_heading": "",
+    "newsletter_popup_yes_label": "SUBSCRIBE NOW",
     "sections": {
       "main-password-header": {
         "type": "main-password-header",

@@ -214,6 +214,7 @@ if (!customElements.get('product-info')) {
             html.getElementById(`ProductSubmitButton-${this.sectionId}`)?.hasAttribute('disabled') ?? true,
             window.variantStrings.soldOut
           );
+          this.updateStitchPopupVariant(variant, true);
 
           publish(PUB_SUB_EVENTS.variantChange, {
             data: {
@@ -233,6 +234,22 @@ if (!customElements.get('product-info')) {
           input.value = variantId ?? '';
           input.dispatchEvent(new Event('change', { bubbles: true }));
         });
+      }
+
+      updateStitchPopupVariant(variant, showPopup = false) {
+        const variantTitle = (variant?.title || '').toLowerCase();
+        const isBlocked = Boolean(variant) && !variantTitle.includes('unstitched');
+        let hasStitchPopupForm = false;
+
+        this.querySelectorAll('product-form[data-stitch-popup="true"]').forEach((productForm) => {
+          hasStitchPopupForm = true;
+          productForm.dataset.selectedVariantTitle = variantTitle;
+          productForm.applyStitchBlockedState?.(isBlocked);
+        });
+
+        if (showPopup && hasStitchPopupForm && isBlocked && typeof window.openIznikStitchPopup === 'function') {
+          window.openIznikStitchPopup();
+        }
       }
 
       updateURL(url, variantId) {

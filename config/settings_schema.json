@@ -1665,5 +1665,17 @@
         "default": "#FFFFFF"
       }
     ]
+  },
+  {
+    "name": "Stitch Popup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "stitch_popup_enabled",
+        "label": "Enable stitch unavailability popup",
+        "info": "Shows a popup when adding non-unstitched variants of products tagged 'stitch-popup' to cart.",
+        "default": true
+      }
+    ]
   }
 ]

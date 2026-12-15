@@ -15,19 +15,20 @@
         "slide_7LUpFV": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/main-banner_d98038eb-a60b-4757-a2f1-5370440ef9cd.jpg",
-            "mobile_image": "shopify://shop_images/MOBILE-BANNER_dfa9452e-e75f-45b2-ad0e-4cf7f3c9e635.jpg",
+            "image": "shopify://shop_images/main_banner_copy_7a616a54-d2af-43fe-8370-f300495f251f.jpg",
+            "mobile_image": "shopify://shop_images/MOBILE_BANNER_copy_df04f93a-eb6b-44e6-9cb7-b7b52c49d171.jpg",
             "eyebrow": "New collection",
             "subtitle": "",
             "heading": "",
             "description": "<p>Refined Allure</p>",
             "button_text": "SHOP NOW",
             "button_style": true,
-            "button_link": "shopify://collections/velvet-26-vol-ii"
+            "button_link": "shopify://collections/unstitched"
           }
         },
         "slide_Wd4dkA": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/web-banner-a_jpg.jpg",
             "mobile_image": "shopify://shop_images/mobile-web-banenr_ee6a2967-ba60-4a28-814d-c7d06b3c0527.jpg",
@@ -128,7 +129,7 @@
         "grid_item_hmxxgd": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/unstotched_b66946e8-2948-485f-8f29-cd9020f6be0a.png",
+            "image": "shopify://shop_images/unstitched_8bc37b4c-b83b-42c0-9ca3-0ae5dc0efa88.jpg",
             "title": "Unstitched",
             "button_label": "View Products",
             "link": "shopify://collections/unstitched"
@@ -137,7 +138,7 @@
         "grid_item_NrCpz8": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/formalll_98696eb3-59bc-4d6c-a8d8-0fefeb0fcfb4.png",
+            "image": "shopify://shop_images/formal_fdac654c-d5b0-4bec-b55c-f01dd1049203.jpg",
             "title": "Formal wear",
             "button_label": "View Products",
             "link": "shopify://collections/chinon-chiffon-vol-iii"
@@ -146,7 +147,7 @@
         "grid_item_A9YWNz": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/winter_24330075-c3a7-40d4-a57f-533a6248fee4.png",
+            "image": "shopify://shop_images/winter_985c0ca4-0829-4cec-b03d-12687502cd74.jpg",
             "title": "Winter Collection",
             "button_label": "View Products",
             "link": "shopify://collections/winter-collection"
@@ -155,7 +156,7 @@
         "grid_item_74WUKN": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/rtw_52ae6315-baa4-449a-aaab-2b78d9555aeb.png",
+            "image": "shopify://shop_images/rtw_06ea54aa-61cc-4963-a446-7d00ebdc5f21.jpg",
             "title": "Ready to Wear",
             "button_label": "View Products",
             "link": "shopify://collections/pret"
@@ -255,8 +256,8 @@
       ],
       "name": "t:sections.image-banner.presets.name",
       "settings": {
-        "image": "shopify://shop_images/studio-hero-banner-10mb.png",
-        "image_mobile": "shopify://shop_images/studio-hero-mobile-banner_c92667cb-4377-4e67-8da9-2b6beea8334d.png",
+        "image": "shopify://shop_images/last_banner_copy_b0786bda-a583-49ff-8760-0d623994eaef.jpg",
+        "image_mobile": "shopify://shop_images/mobule_size_last_banner_copy_f210bba5-9799-4ebb-a3a6-9a62371d6038.jpg",
         "banner_link": "shopify://pages/iznik-studio",
         "image_overlay_opacity": 0,
         "image_height": "adapt",
@@ -324,33 +325,33 @@
         "product_Lt6hrF": {
           "type": "product",
           "settings": {
-            "product": "ue-716-embroidered-ramen-silk",
-            "custom_image": "shopify://shop_images/STYLE_EDIT_1.jpg",
-            "video": "shopify://files/videos/1_4a83f9a0-cb1d-4137-accf-af31ed9e8b4b.mp4"
+            "product": "iv-101-embroidered-velvet",
+            "custom_image": "shopify://shop_images/STYLIE_EDIT_1.jpg",
+            "video": "shopify://files/videos/1.MOV"
           }
         },
         "product_mCy8wW": {
           "type": "product",
           "settings": {
             "product": "ue-748",
-            "custom_image": "shopify://shop_images/STYLIE_EDIT_2nd_06c46263-12f8-4486-adba-fcadaafc85f8.jpg",
+            "custom_image": "shopify://shop_images/STYLIE_EDIT_2.jpg",
             "video": "shopify://files/videos/2.MP4"
           }
         },
         "product_fKPmnq": {
           "type": "product",
           "settings": {
-            "product": "ue-762-embroidered-khaddar",
-            "custom_image": "shopify://shop_images/style-edit-3.jpg",
-            "video": "shopify://files/videos/3_d5759b4e-28ac-49c2-8e82-8bc00cdea754.mp4"
+            "product": "iv-88-embroidered-velvet",
+            "custom_image": "shopify://shop_images/STYLIE_EDIT_3.jpg",
+            "video": "shopify://files/videos/3_727ceeff-f7df-4a9e-9da9-b9cc5dc7b164.mp4"
           }
         },
         "product_YkL3jb": {
           "type": "product",
           "settings": {
             "product": "cc-111-embroidered-chiffon",
-            "custom_image": "shopify://shop_images/STYLIE_EDIT_4th_2e8004c9-454a-4b49-b8ef-c29772121522.jpg",
-            "video": "shopify://files/videos/4.MOV"
+            "custom_image": "shopify://shop_images/STYLIE_EDIT_4.jpg",
+            "video": "shopify://files/videos/4_78ca07ef-c7d3-4a6e-abdf-4f326e5f9357.MOV"
           }
         }
       },
