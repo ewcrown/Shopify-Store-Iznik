@@ -15,8 +15,8 @@
         "slide_7LUpFV": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/main_banner_copy_7a616a54-d2af-43fe-8370-f300495f251f.jpg",
-            "mobile_image": "shopify://shop_images/MOBILE_BANNER_copy_df04f93a-eb6b-44e6-9cb7-b7b52c49d171.jpg",
+            "image": "shopify://shop_images/main_banner_copy_5aa1d71b-ba27-468f-8f9e-82f72f9723b5.jpg",
+            "mobile_image": "shopify://shop_images/MOBILE_BANNER_copy_4ecf922d-ade8-45f0-b1de-b1c855f3361c.jpg",
             "eyebrow": "New collection",
             "subtitle": "",
             "heading": "",
@@ -94,14 +94,14 @@
         "heading_UTKAwT": {
           "type": "heading",
           "settings": {
-            "heading": "VELVET ’26 | The Winter Edit&nbsp;",
+            "heading": "FORMALS ’26 | BEYOND ORDINARY&nbsp;",
             "heading_size": "h1"
           }
         },
         "text_E6CJfM": {
           "type": "text",
           "settings": {
-            "text": "<p>An ode to timeless elegance, Velvet’26 brings together rich hues, intricate embroidery and luxurious textures. Designed for the season’s most memorable moments, each ensemble.</p>"
+            "text": "<p>An expression of modern grandeur, featuring statement embroidery, rich textures and fluid silhouettes. Designed for moments that deserve to be remembered.</p>"
           }
         }
       },
@@ -129,7 +129,7 @@
         "grid_item_hmxxgd": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/unstitched_8bc37b4c-b83b-42c0-9ca3-0ae5dc0efa88.jpg",
+            "image": "shopify://shop_images/unstitched_4cb58d25-78be-4906-85f9-6e9d3440a364.jpg",
             "title": "Unstitched",
             "button_label": "View Products",
             "link": "shopify://collections/unstitched"
@@ -138,7 +138,7 @@
         "grid_item_NrCpz8": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/formal_fdac654c-d5b0-4bec-b55c-f01dd1049203.jpg",
+            "image": "shopify://shop_images/formal_6182f620-1305-4ed3-9dac-14ce2a9aa37b.jpg",
             "title": "Formal wear",
             "button_label": "View Products",
             "link": "shopify://collections/chinon-chiffon-vol-iii"
@@ -147,7 +147,7 @@
         "grid_item_A9YWNz": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/winter_985c0ca4-0829-4cec-b03d-12687502cd74.jpg",
+            "image": "shopify://shop_images/winter_033d1525-c7d6-45c2-8b7e-7605733261d0.jpg",
             "title": "Winter Collection",
             "button_label": "View Products",
             "link": "shopify://collections/winter-collection"
@@ -156,7 +156,7 @@
         "grid_item_74WUKN": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/rtw_06ea54aa-61cc-4963-a446-7d00ebdc5f21.jpg",
+            "image": "shopify://shop_images/rtw_664bfbe2-c9f5-4cd6-9a82-476cf4fd267f.jpg",
             "title": "Ready to Wear",
             "button_label": "View Products",
             "link": "shopify://collections/pret"
@@ -256,8 +256,8 @@
       ],
       "name": "t:sections.image-banner.presets.name",
       "settings": {
-        "image": "shopify://shop_images/last_banner_copy_b0786bda-a583-49ff-8760-0d623994eaef.jpg",
-        "image_mobile": "shopify://shop_images/mobule_size_last_banner_copy_f210bba5-9799-4ebb-a3a6-9a62371d6038.jpg",
+        "image": "shopify://shop_images/last_banner_copy_a3bf0819-aa3c-479c-95d5-1d1e420d7b40.jpg",
+        "image_mobile": "shopify://shop_images/mobule_size_last_banner_copy_5baad62d-784e-4017-857c-81924290e320.jpg",
         "banner_link": "shopify://pages/iznik-studio",
         "image_overlay_opacity": 0,
         "image_height": "adapt",
