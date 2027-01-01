@@ -1,9 +1,7 @@
 (() => {
   const roots = new Set();
-  const activeRoots = new Set();
   const savedControls = new WeakMap();
   const timers = new WeakMap();
-  let intervalId = null;
 
   function buildTimer(timer) {
     if (timer.dataset.timerBuilt === 'true') return;
@@ -61,65 +59,37 @@
     return state;
   }
 
-  function stopIntervalIfIdle() {
-    if (intervalId !== null && activeRoots.size === 0) {
-      window.clearInterval(intervalId);
-      intervalId = null;
-    }
-  }
-
-  function ensureInterval() {
-    if (intervalId !== null || activeRoots.size === 0) return;
-    intervalId = window.setInterval(() => {
-      activeRoots.forEach((root) => {
-        if (!root.isConnected) {
-          activeRoots.delete(root);
-          roots.delete(root);
-        } else {
-          updateRoot(root);
-        }
-      });
-      stopIntervalIfIdle();
-    }, 1000);
-  }
-
   function updateRoot(root) {
     const launchAt = Number(root.dataset.launchAt);
-    if (!Number.isFinite(launchAt) || launchAt <= 0) {
-      activeRoots.delete(root);
-      return;
-    }
+    if (!Number.isFinite(launchAt) || launchAt <= 0) return;
 
     const remaining = launchAt - Date.now();
     const active = remaining > 0;
-    const wasPending = root.hasAttribute('data-launch-pending');
-
-    if (!active) {
-      activeRoots.delete(root);
-      if (!wasPending) return;
-    } else {
-      activeRoots.add(root);
-    }
-
     root.toggleAttribute('data-launch-pending', active);
+    
+const now = new Date();
+const launchDate = new Date(launchAt);
 
-    const now = new Date();
-    const launchDate = new Date(launchAt);
-    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const tomorrowStart = new Date(todayStart);
-    tomorrowStart.setDate(tomorrowStart.getDate() + 1);
+const todayStart = new Date(
+  now.getFullYear(),
+  now.getMonth(),
+  now.getDate()
+);
 
-    const label = launchDate < tomorrowStart
-      ? 'Launching Today'
-      : 'Launching Tomorrow';
+const tomorrowStart = new Date(todayStart);
+tomorrowStart.setDate(tomorrowStart.getDate() + 1);
+
+const label = launchDate < tomorrowStart
+  ? 'Launching Today'
+  : 'Launching Tomorrow';
 
     const timer = timers.get(root) || root.querySelector('[data-launch-countdown]');
 
     if (timer) {
+      buildTimer(timer);
       if (!active) {
         timer.hidden = true;
       } else {
-        buildTimer(timer);
         const totalSeconds = Math.floor(remaining / 1000);
         const days = Math.floor(totalSeconds / 86400);
         const hours = Math.floor((totalSeconds % 86400) / 3600);
@@ -141,7 +111,7 @@
         control.hidden = active || original.hidden;
       } else if (active) {
         control.disabled = true;
-        if (control.textContent !== label) control.textContent = label;
+        control.textContent = label;
         control.setAttribute('aria-disabled', 'true');
       } else {
         control.innerHTML = original.html;
@@ -174,7 +144,6 @@
     if (timer && buttons) buttons.before(timer);
 
     updateRoot(root);
-    ensureInterval();
   }
 
   function scan(node) {
@@ -185,13 +154,14 @@
 
   function start() {
     document.querySelectorAll('[data-launch-product]').forEach(register);
-    ensureInterval();
+    window.setInterval(() => {
+      roots.forEach((root) => {
+        if (!root.isConnected) roots.delete(root);
+        else updateRoot(root);
+      });
+    }, 1000);
     new MutationObserver((records) => {
-      for (const record of records) {
-        for (const node of record.addedNodes) {
-          scan(node);
-        }
-      }
+      records.forEach((record) => record.addedNodes.forEach(scan));
     }).observe(document.documentElement, { childList: true, subtree: true });
   }
 

@@ -1247,11 +1247,7 @@
     setMobileView(localStorage.getItem('product-view-mobile') || '2');
 
     // ── RE-APPLY AFTER AJAX ──────────────────────────
-    let lastGrid = productGrid;
     new MutationObserver(() => {
-      const currentGrid = document.getElementById('product-grid');
-      if (!currentGrid || currentGrid === lastGrid) return;
-      lastGrid = currentGrid;
       setDesktopView(localStorage.getItem('product-view') || '4');
       setMobileView(localStorage.getItem('product-view-mobile') || '2');
     }).observe(document.body, { childList: true, subtree: false });

@@ -15,8 +15,8 @@
         "slide_7LUpFV": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/main_banner_copy_5aa1d71b-ba27-468f-8f9e-82f72f9723b5.jpg",
-            "mobile_image": "shopify://shop_images/MOBILE_BANNER_copy_4ecf922d-ade8-45f0-b1de-b1c855f3361c.jpg",
+            "image": "shopify://shop_images/main-banner-20mb.jpg",
+            "mobile_image": "shopify://shop_images/MOBILE-BANNER_0c3e6253-66b3-4138-a9be-57839ec265ae.png",
             "eyebrow": "New collection",
             "subtitle": "",
             "heading": "",
@@ -129,7 +129,7 @@
         "grid_item_hmxxgd": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/unstitched_4cb58d25-78be-4906-85f9-6e9d3440a364.jpg",
+            "image": "shopify://shop_images/unstitched.png",
             "title": "Unstitched",
             "button_label": "View Products",
             "link": "shopify://collections/unstitched"
@@ -138,7 +138,7 @@
         "grid_item_NrCpz8": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/formal_6182f620-1305-4ed3-9dac-14ce2a9aa37b.jpg",
+            "image": "shopify://shop_images/formal_a3557ea7-8d2a-4ae5-8905-cf504fed6549.png",
             "title": "Formal wear",
             "button_label": "View Products",
             "link": "shopify://collections/chinon-chiffon-vol-iii"
@@ -147,7 +147,7 @@
         "grid_item_A9YWNz": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/winter_033d1525-c7d6-45c2-8b7e-7605733261d0.jpg",
+            "image": "shopify://shop_images/winter_accc2c2d-7fd2-4cb9-ab98-a2581d2f4c5d.png",
             "title": "Winter Collection",
             "button_label": "View Products",
             "link": "shopify://collections/winter-collection"
@@ -156,7 +156,7 @@
         "grid_item_74WUKN": {
           "type": "grid_item",
           "settings": {
-            "image": "shopify://shop_images/rtw_664bfbe2-c9f5-4cd6-9a82-476cf4fd267f.jpg",
+            "image": "shopify://shop_images/ready-to-wear_ed95ebc6-919a-46be-9353-ccf7a1bd7f5d.png",
             "title": "Ready to Wear",
             "button_label": "View Products",
             "link": "shopify://collections/pret"
@@ -256,8 +256,8 @@
       ],
       "name": "t:sections.image-banner.presets.name",
       "settings": {
-        "image": "shopify://shop_images/last_banner_copy_a3bf0819-aa3c-479c-95d5-1d1e420d7b40.jpg",
-        "image_mobile": "shopify://shop_images/mobule_size_last_banner_copy_5baad62d-784e-4017-857c-81924290e320.jpg",
+        "image": "shopify://shop_images/last-banner-20mb.jpg",
+        "image_mobile": "shopify://shop_images/mobule-size-last-banner.png",
         "banner_link": "shopify://pages/iznik-studio",
         "image_overlay_opacity": 0,
         "image_height": "adapt",
