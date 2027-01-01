@@ -526,21 +526,24 @@
     });
 
     // 2. SWIPE SYNC: Update dots when user swipes images
+    let scrollRafId = null;
     const handleScroll = () => {
-      const scrollLeft = sliderList.scrollLeft;
-      const slideWidth = sliderList.querySelector('.slider__slide').clientWidth;
-      const activeIndex = Math.round(scrollLeft / slideWidth);
+      if (scrollRafId !== null) return;
+      scrollRafId = requestAnimationFrame(() => {
+        scrollRafId = null;
+        const firstSlide = sliderList.querySelector('.slider__slide');
+        if (!firstSlide) return;
+        const slideWidth = firstSlide.clientWidth;
+        if (!slideWidth) return;
+        const activeIndex = Math.round(sliderList.scrollLeft / slideWidth);
 
-      dots.forEach((dot, index) => {
-        if (index === activeIndex) {
-          dot.classList.add('active');
-        } else {
-          dot.classList.remove('active');
-        }
+        dots.forEach((dot, index) => {
+          dot.classList.toggle('active', index === activeIndex);
+        });
       });
     };
 
-    sliderList.addEventListener('scroll', handleScroll);
+    sliderList.addEventListener('scroll', handleScroll, { passive: true });
     
     // Initial check for mobile
     handleScroll();

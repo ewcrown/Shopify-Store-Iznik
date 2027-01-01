@@ -1,0 +1,29 @@
+{%- unless request.page_type == '404' -%}
+  {%- liquid
+    assign pk_domain = 'https://iznikfashions.com'
+    assign global_domain = 'https://global.iznikfashions.com'
+
+    assign hreflang_path = blank
+    if canonical_url != blank
+      assign hreflang_path = canonical_url | remove_first: shop.url
+      if hreflang_path == canonical_url
+        assign hreflang_path = canonical_url | remove_first: request.origin
+      endif
+      if hreflang_path == canonical_url
+        assign hreflang_path = request.path
+      elsif hreflang_path == blank
+        assign hreflang_path = '/'
+      endif
+      assign first_char = hreflang_path | slice: 0
+      if first_char != '/'
+        assign hreflang_path = hreflang_path | prepend: '/'
+      endif
+    endif
+  -%}
+
+  {%- if hreflang_path != blank -%}
+    <link rel="alternate" hreflang="en-PK" href="{{ pk_domain | append: hreflang_path | escape }}">
+    <link rel="alternate" hreflang="en" href="{{ global_domain | append: hreflang_path | escape }}">
+    <link rel="alternate" hreflang="x-default" href="{{ global_domain | append: hreflang_path | escape }}">
+  {%- endif -%}
+{%- endunless -%}
